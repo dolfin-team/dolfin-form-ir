@@ -1,0 +1,75 @@
+[
+  {
+    "target_class": "http://example.org/ns#Payment",
+    "title": "Payment",
+    "shapes": ["http://example.org/ns#PaymentShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#amount",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#amount"},
+        "label": {"": "Amount"},
+        "order": 0,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#decimal"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#decimal"}]
+      }
+    ],
+    "variants": {
+      "mode": "xone",
+      "variants": [
+        {
+          "label": {"": "Card"},
+          "fields": [
+            {
+              "id": "http://example.org/ns#cardNumber",
+              "path": {"kind": "predicate", "iri": "http://example.org/ns#cardNumber"},
+              "label": {"": "Card number"},
+              "order": 0,
+              "min_count": 1,
+              "max_count": 1,
+              "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+              "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+            },
+            {
+              "id": "http://example.org/ns#holder",
+              "path": {"kind": "predicate", "iri": "http://example.org/ns#holder"},
+              "label": {"": "Holder"},
+              "order": 1,
+              "max_count": 1,
+              "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+              "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+            }
+          ]
+        },
+        {
+          "label": {"": "Bank transfer"},
+          "fields": [
+            {
+              "id": "http://example.org/ns#iban",
+              "path": {"kind": "predicate", "iri": "http://example.org/ns#iban"},
+              "label": {"": "IBAN"},
+              "order": 0,
+              "min_count": 1,
+              "max_count": 1,
+              "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+              "constraints": [
+                {"datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                {"pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$"}
+              ]
+            },
+            {
+              "id": "http://example.org/ns#holder",
+              "path": {"kind": "predicate", "iri": "http://example.org/ns#holder"},
+              "label": {"": "Holder"},
+              "order": 1,
+              "max_count": 1,
+              "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+              "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,23 @@
+# Hand-written: sh:hasValue (plan Step 8, "value prefilled and read-only").
+#   kind     fixed IRI (reference)
+#   currency fixed literal, required
+#   label    fixed language-tagged literal
+#   channel  fixed literal on a repeatable field (one fixed row)
+#   tag      two different values: a value set, NOT fixed (validation only)
+#   status   sh:not [ sh:hasValue ]: the opposite constraint, NOT fixed
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+ex:OrderShape a sh:NodeShape ;
+  sh:targetClass ex:Order ;
+  sh:property [ sh:path ex:kind ; sh:name "Kind" ; sh:order 0 ; sh:class ex:OrderKind ; sh:hasValue ex:Standard ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:currency ; sh:name "Currency" ; sh:order 1 ; sh:datatype xsd:string ; sh:hasValue "EUR" ;
+                sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:tag ; sh:name "Tags" ; sh:order 2 ; sh:datatype xsd:string ; sh:hasValue "a" , "b" ] ;
+  sh:property [ sh:path ex:status ; sh:name "Status" ; sh:order 3 ; sh:class ex:Status ;
+                sh:not [ sh:hasValue ex:Cancelled ] ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:channel ; sh:name "Channel" ; sh:order 4 ; sh:datatype xsd:string ; sh:hasValue "web" ] ;
+  sh:property [ sh:path ex:label ; sh:name "Label" ; sh:order 5 ; sh:datatype rdf:langString ; sh:hasValue "bonjour"@fr ;
+                sh:maxCount 1 ] .

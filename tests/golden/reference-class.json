@@ -1,0 +1,101 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Person"
+          }
+        ],
+        "id": "http://example.org/ns#author",
+        "label": {
+          "": "Author"
+        },
+        "min_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Document",
+        "origin_shape": "http://example.org/ns#DocumentShape",
+        "path": {
+          "iri": "http://example.org/ns#author",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#author[0]"
+        ],
+        "value_kind": {
+          "class": "http://example.org/ns#Person",
+          "kind": "reference"
+        },
+        "widget": "http://datashapes.org/dash#InstancesSelectEditor"
+      },
+      {
+        "id": "http://example.org/ns#owner",
+        "label": {
+          "": "Owner"
+        },
+        "max_count": 1,
+        "order": 1,
+        "origin_class": "http://example.org/ns#Document",
+        "origin_shape": "http://example.org/ns#DocumentShape",
+        "path": {
+          "iri": "http://example.org/ns#owner",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#owner[0]"
+        ],
+        "value_kind": {
+          "kind": "union",
+          "kinds": [
+            {
+              "class": "http://example.org/ns#Person",
+              "kind": "reference"
+            },
+            {
+              "class": "http://example.org/ns#Organization",
+              "kind": "reference"
+            }
+          ]
+        },
+        "widget": "http://datashapes.org/dash#InstancesSelectEditor"
+      },
+      {
+        "id": "http://example.org/ns#contact",
+        "label": {
+          "": "Contact"
+        },
+        "order": 2,
+        "origin_class": "http://example.org/ns#Document",
+        "origin_shape": "http://example.org/ns#DocumentShape",
+        "path": {
+          "iri": "http://example.org/ns#contact",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#contact[0]"
+        ],
+        "value_kind": {
+          "kind": "union",
+          "kinds": [
+            {
+              "class": "http://example.org/ns#Person",
+              "kind": "reference"
+            },
+            {
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "kind": "literal"
+            }
+          ]
+        }
+      }
+    ],
+    "label": {
+      "": "Document"
+    },
+    "shapes": [
+      "http://example.org/ns#DocumentShape"
+    ],
+    "target_class": "http://example.org/ns#Document",
+    "title": "Document"
+  }
+]

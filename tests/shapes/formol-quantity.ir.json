@@ -1,0 +1,62 @@
+[
+  {
+    "target_class": "http://ex.org/P/model#C",
+    "title": "C",
+    "shapes": ["http://ex.org/P/model#CShape"],
+    "fields": [
+      {
+        "id": "http://ex.org/P/model#d",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#d"},
+        "label": {"": "D"},
+        "order": 0,
+        "min_count": 1,
+        "constraints": [{"other": {"kind": "sparql", "json": "{\"message\":\"a Length quantity (dimension L1)\"}"}}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "id": "http://ex.org/P/model#ds",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#ds"},
+        "label": {"": "Ds"},
+        "list": true,
+        "order": 1,
+        "max_count": 1,
+        "constraints": [{"other": {"kind": "sparql", "json": "{\"message\":\"a Length quantity (dimension L1)\"}"}}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "viewer": "http://datashapes.org/dash#ValueTableViewer"
+      },
+      {
+        "id": "http://ex.org/P/model#m",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#m"},
+        "label": {"": "M"},
+        "order": 2,
+        "min_count": 1,
+        "constraints": [{"other": {"kind": "sparql", "json": "{\"message\":\"a mass quantity (dimension M1)\"}"}}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "id": "http://ex.org/P/model#v",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#v"},
+        "label": {"": "V"},
+        "order": 3,
+        "min_count": 1,
+        "constraints": [{"other": {"kind": "sparql", "json": "{\"message\":\"a volume quantity (dimension L3)\"}"}}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "id": "http://ex.org/P/model#f",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#f"},
+        "label": {"": "F"},
+        "order": 4,
+        "min_count": 1,
+        "value_kind": {
+          "kind": "union",
+          "kinds": [
+            {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#double"},
+            {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#float"}
+          ]
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ]
+  }
+]

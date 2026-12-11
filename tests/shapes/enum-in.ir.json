@@ -1,0 +1,81 @@
+[
+  {
+    "target_class": "http://example.org/ns#Ticket",
+    "title": "Ticket",
+    "shapes": ["http://example.org/ns#TicketShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#status",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#status"},
+        "label": {"": "Status"},
+        "order": 0,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {"iri": "http://example.org/ns#Draft", "label": {"en": "Draft", "fr": "Brouillon"}},
+            {"iri": "http://example.org/ns#Active", "label": {"en": "Active", "fr": "Actif"}},
+            {"iri": "http://example.org/ns#Closed", "label": {"en": "Closed", "fr": "Fermé"}}
+          ]
+        },
+        "constraints": [
+          {"in": [
+            {"type": "iri", "value": "http://example.org/ns#Draft"},
+            {"type": "iri", "value": "http://example.org/ns#Active"},
+            {"type": "iri", "value": "http://example.org/ns#Closed"}
+          ]}
+        ],
+        "widget": "http://datashapes.org/dash#EnumSelectEditor"
+      },
+      {
+        "id": "http://example.org/ns#size",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#size"},
+        "label": {"": "Size"},
+        "order": 1,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {"iri": "", "term": {"type": "literal", "value": "S", "datatype": "http://www.w3.org/2001/XMLSchema#string"}},
+            {"iri": "", "term": {"type": "literal", "value": "M", "datatype": "http://www.w3.org/2001/XMLSchema#string"}},
+            {"iri": "", "term": {"type": "literal", "value": "L", "datatype": "http://www.w3.org/2001/XMLSchema#string"}}
+          ]
+        },
+        "constraints": [
+          {"datatype": "http://www.w3.org/2001/XMLSchema#string"},
+          {"in": [
+            {"type": "literal", "value": "S", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+            {"type": "literal", "value": "M", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+            {"type": "literal", "value": "L", "datatype": "http://www.w3.org/2001/XMLSchema#string"}
+          ]}
+        ],
+        "widget": "https://dolfin.dev/ui#RadioButtonGroupEditor"
+      },
+      {
+        "id": "http://example.org/ns#priority",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#priority"},
+        "label": {"": "Priority"},
+        "order": 2,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {"iri": "", "term": {"type": "literal", "value": "1", "datatype": "http://www.w3.org/2001/XMLSchema#integer"}},
+            {"iri": "", "term": {"type": "literal", "value": "2", "datatype": "http://www.w3.org/2001/XMLSchema#integer"}},
+            {"iri": "", "term": {"type": "literal", "value": "3", "datatype": "http://www.w3.org/2001/XMLSchema#integer"}}
+          ]
+        },
+        "constraints": [
+          {"datatype": "http://www.w3.org/2001/XMLSchema#integer"},
+          {"in": [
+            {"type": "literal", "value": "1", "datatype": "http://www.w3.org/2001/XMLSchema#integer"},
+            {"type": "literal", "value": "2", "datatype": "http://www.w3.org/2001/XMLSchema#integer"},
+            {"type": "literal", "value": "3", "datatype": "http://www.w3.org/2001/XMLSchema#integer"}
+          ]}
+        ],
+        "widget": "http://datashapes.org/dash#EnumSelectEditor"
+      }
+    ]
+  }
+]

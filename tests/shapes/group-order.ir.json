@@ -1,0 +1,78 @@
+[
+  {
+    "target_class": "http://example.org/ns#Profile",
+    "title": "Profile",
+    "shapes": ["http://example.org/ns#ProfileShape"],
+    "groups": [
+      {"id": "http://example.org/ns#ContactGroup", "label": {"": "Contact"}, "order": 0},
+      {"id": "http://example.org/ns#WorkGroup", "label": {"": "Work"}, "order": 1},
+      {"id": "http://example.org/ns#IdentityGroup", "label": {"": "Identity"}, "order": 2},
+      {"id": "http://example.org/ns#MiscGroup", "label": {"": "Misc"}, "order": 3}
+    ],
+    "fields": [
+      {
+        "id": "http://example.org/ns#email",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#email"},
+        "label": {"": "Email"},
+        "order": 0,
+        "group": "http://example.org/ns#ContactGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#givenName",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#givenName"},
+        "label": {"": "Given name"},
+        "order": 1,
+        "group": "http://example.org/ns#IdentityGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#employer",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#employer"},
+        "label": {"": "Employer"},
+        "order": 2,
+        "group": "http://example.org/ns#WorkGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#phone",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#phone"},
+        "label": {"": "Phone"},
+        "order": 3,
+        "group": "http://example.org/ns#ContactGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#tag",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#tag"},
+        "label": {"": "Tag"},
+        "order": 4,
+        "group": "http://example.org/ns#MiscGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#note",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#note"},
+        "label": {"": "Note"},
+        "order": 5,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextAreaEditor"
+      },
+      {
+        "id": "http://example.org/ns#nickname",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#nickname"},
+        "label": {"": "Nickname"},
+        "order": 6,
+        "group": "http://example.org/ns#IdentityGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      }
+    ]
+  }
+]

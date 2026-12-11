@@ -1,0 +1,131 @@
+[
+  {
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person",
+    "shapes": [
+      "http://example.org/ns#PersonShape"
+    ],
+    "fields": [
+      {
+        "id": "http://example.org/ns#address",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://example.org/ns#address"
+        },
+        "label": {
+          "": "Address"
+        },
+        "order": 0,
+        "value_kind": {
+          "kind": "reference",
+          "class": "http://example.org/ns#Address"
+        },
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Address"
+          }
+        ],
+        "max_count": 3,
+        "slots": [
+          {
+            "shape": "http://example.org/ns#PrimaryAddressShape",
+            "label": {
+              "": "Primary address"
+            },
+            "constraints": [
+              {
+                "class": "http://example.org/ns#PrimaryAddress"
+              }
+            ],
+            "min_count": 1,
+            "max_count": 1
+          },
+          {
+            "label": {
+              "en": "Other",
+              "fr": "Autre"
+            },
+            "max_count": 2
+          }
+        ]
+      },
+      {
+        "id": "http://example.org/ns#flag",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://example.org/ns#flag"
+        },
+        "label": {
+          "": "Flag"
+        },
+        "order": 1,
+        "max_count": 2,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {
+              "iri": "http://example.org/ns#Urgent"
+            },
+            {
+              "iri": "http://example.org/ns#Reviewed"
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "in": [
+              {
+                "type": "iri",
+                "value": "http://example.org/ns#Urgent"
+              },
+              {
+                "type": "iri",
+                "value": "http://example.org/ns#Reviewed"
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "shape": "http://example.org/ns#UrgentShape",
+            "label": {
+              "": "Urgent"
+            },
+            "constraints": [
+              {
+                "has_value": {
+                  "type": "iri",
+                  "value": "http://example.org/ns#Urgent"
+                }
+              }
+            ],
+            "siblings": [
+              "http://example.org/ns#ReviewedShape"
+            ],
+            "min_count": 1,
+            "max_count": 1
+          },
+          {
+            "shape": "http://example.org/ns#ReviewedShape",
+            "label": {
+              "": "Reviewed"
+            },
+            "constraints": [
+              {
+                "has_value": {
+                  "type": "iri",
+                  "value": "http://example.org/ns#Reviewed"
+                }
+              }
+            ],
+            "siblings": [
+              "http://example.org/ns#UrgentShape"
+            ],
+            "min_count": 1,
+            "max_count": 1
+          }
+        ]
+      }
+    ]
+  }
+]

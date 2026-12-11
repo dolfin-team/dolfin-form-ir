@@ -1,0 +1,6 @@
+concept Person:
+  has name: optional string
+
+concept Employee:
+  sub Person
+  has salary: optional string

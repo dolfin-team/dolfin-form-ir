@@ -1,0 +1,23 @@
+#@ form:
+#@   title "Register a person"
+#@   display first_name
+concept Person:
+  #@ form:
+  #@   label "First name"
+  #@   placeholder "Jane"
+  #@   row 1
+  #@   col 1
+  has first_name: one string
+
+  #@ glossary:
+  #@   label "Surname"
+  #@   definition "Family name"
+  has last_name: one string
+
+  #@ form:
+  #@   widget email
+  #@   row 3
+  has email: optional string
+
+concept Organization:
+  has name: string

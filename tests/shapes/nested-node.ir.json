@@ -1,0 +1,131 @@
+[
+  {
+    "target_class": "http://example.org/ns#Order",
+    "title": "Order",
+    "shapes": ["http://example.org/ns#OrderShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#shippingAddress",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#shippingAddress"},
+        "label": {"": "Shipping address"},
+        "order": 0,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "nested",
+          "spec": {
+            "target_class": "http://example.org/ns#Address",
+            "title": "Address",
+            "fields": [
+              {
+                "id": "http://example.org/ns#street",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#street"},
+                "label": {"": "Street"},
+                "order": 0,
+                "min_count": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+              },
+              {
+                "id": "http://example.org/ns#city",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#city"},
+                "label": {"": "City"},
+                "order": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+              }
+            ]
+          }
+        },
+        "constraints": [{"class": "http://example.org/ns#Address"}]
+      },
+      {
+        "id": "http://example.org/ns#billingAddress",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#billingAddress"},
+        "label": {"": "Billing address"},
+        "order": 1,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "nested",
+          "spec": {
+            "target_class": "http://example.org/ns#Address",
+            "title": "Postal address",
+            "shapes": ["http://example.org/ns#AddressShape"],
+            "fields": [
+              {
+                "id": "http://example.org/ns#street",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#street"},
+                "label": {"": "Street"},
+                "order": 0,
+                "min_count": 1,
+                "max_count": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+              },
+              {
+                "id": "http://example.org/ns#postalCode",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#postalCode"},
+                "label": {"": "Postal code"},
+                "order": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [
+                  {"datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                  {"pattern": "^[0-9]{5}$"}
+                ]
+              },
+              {
+                "id": "http://example.org/ns#city",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#city"},
+                "label": {"": "City"},
+                "order": 2,
+                "min_count": 1,
+                "max_count": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+              }
+            ]
+          }
+        },
+        "constraints": [{"node": "http://example.org/ns#AddressShape"}]
+      }
+    ]
+  },
+  {
+    "target_class": "http://example.org/ns#Address",
+    "title": "Postal address",
+    "shapes": ["http://example.org/ns#AddressShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#street",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#street"},
+        "label": {"": "Street"},
+        "order": 0,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#postalCode",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#postalCode"},
+        "label": {"": "Postal code"},
+        "order": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [
+          {"datatype": "http://www.w3.org/2001/XMLSchema#string"},
+          {"pattern": "^[0-9]{5}$"}
+        ]
+      },
+      {
+        "id": "http://example.org/ns#city",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#city"},
+        "label": {"": "City"},
+        "order": 2,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      }
+    ]
+  }
+]

@@ -1,0 +1,229 @@
+[
+  {
+    "capabilities": [
+      {
+        "construct": "sh:not",
+        "path": "<http://example.org/ns#status>",
+        "shape": "http://example.org/ns#OrderShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:hasValue",
+        "path": "<http://example.org/ns#tag>",
+        "shape": "http://example.org/ns#OrderShape",
+        "treatment": "validated_only"
+      }
+    ],
+    "fields": [
+      {
+        "constraints": [
+          {
+            "has_value": {
+              "type": "iri",
+              "value": "http://example.org/ns#Standard"
+            }
+          },
+          {
+            "class": "http://example.org/ns#OrderKind"
+          }
+        ],
+        "editable": "read_only",
+        "id": "http://example.org/ns#kind",
+        "label": {
+          "": "Kind"
+        },
+        "max_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Order",
+        "origin_shape": "http://example.org/ns#OrderShape",
+        "path": {
+          "iri": "http://example.org/ns#kind",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#kind[0]"
+        ],
+        "value_kind": {
+          "class": "http://example.org/ns#OrderKind",
+          "kind": "reference"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          },
+          {
+            "has_value": {
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "type": "literal",
+              "value": "EUR"
+            }
+          }
+        ],
+        "editable": "read_only",
+        "id": "http://example.org/ns#currency",
+        "label": {
+          "": "Currency"
+        },
+        "max_count": 1,
+        "min_count": 1,
+        "order": 1,
+        "origin_class": "http://example.org/ns#Order",
+        "origin_shape": "http://example.org/ns#OrderShape",
+        "path": {
+          "iri": "http://example.org/ns#currency",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#currency[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          },
+          {
+            "has_value": {
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "type": "literal",
+              "value": "a"
+            }
+          },
+          {
+            "has_value": {
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "type": "literal",
+              "value": "b"
+            }
+          }
+        ],
+        "id": "http://example.org/ns#tag",
+        "label": {
+          "": "Tags"
+        },
+        "order": 2,
+        "origin_class": "http://example.org/ns#Order",
+        "origin_shape": "http://example.org/ns#OrderShape",
+        "path": {
+          "iri": "http://example.org/ns#tag",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#tag[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Status"
+          }
+        ],
+        "id": "http://example.org/ns#status",
+        "label": {
+          "": "Status"
+        },
+        "max_count": 1,
+        "order": 3,
+        "origin_class": "http://example.org/ns#Order",
+        "origin_shape": "http://example.org/ns#OrderShape",
+        "path": {
+          "iri": "http://example.org/ns#status",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#status[0]"
+        ],
+        "value_kind": {
+          "class": "http://example.org/ns#Status",
+          "kind": "reference"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          },
+          {
+            "has_value": {
+              "datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "type": "literal",
+              "value": "web"
+            }
+          }
+        ],
+        "editable": "read_only",
+        "id": "http://example.org/ns#channel",
+        "label": {
+          "": "Channel"
+        },
+        "order": 4,
+        "origin_class": "http://example.org/ns#Order",
+        "origin_shape": "http://example.org/ns#OrderShape",
+        "path": {
+          "iri": "http://example.org/ns#channel",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#channel[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+          },
+          {
+            "has_value": {
+              "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+              "lang": "fr",
+              "type": "literal",
+              "value": "bonjour"
+            }
+          }
+        ],
+        "editable": "read_only",
+        "id": "http://example.org/ns#label",
+        "label": {
+          "": "Label"
+        },
+        "max_count": 1,
+        "order": 5,
+        "origin_class": "http://example.org/ns#Order",
+        "origin_shape": "http://example.org/ns#OrderShape",
+        "path": {
+          "iri": "http://example.org/ns#label",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#label[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+          "kind": "literal"
+        }
+      }
+    ],
+    "label": {
+      "": "Order"
+    },
+    "shapes": [
+      "http://example.org/ns#OrderShape"
+    ],
+    "target_class": "http://example.org/ns#Order",
+    "title": "Order"
+  }
+]

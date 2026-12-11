@@ -1,0 +1,142 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "description": {
+          "": "Family name"
+        },
+        "id": "http://example.com/FormTest/first#last_name",
+        "label": {
+          "": "Surname"
+        },
+        "max_count": 1,
+        "min_count": 1,
+        "order": 0,
+        "origin_class": "http://example.com/FormTest/first#Person",
+        "origin_shape": "http://example.com/FormTest/first#PersonShape",
+        "path": {
+          "iri": "http://example.com/FormTest/first#last_name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.com/FormTest/first#last_name[0]"
+        ],
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.com/FormTest/first#first_name",
+        "label": {
+          "": "First name"
+        },
+        "max_count": 1,
+        "min_count": 1,
+        "order": 1,
+        "origin_class": "http://example.com/FormTest/first#Person",
+        "origin_shape": "http://example.com/FormTest/first#PersonShape",
+        "path": {
+          "iri": "http://example.com/FormTest/first#first_name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.com/FormTest/first#first_name[0]"
+        ],
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.com/FormTest/first#email",
+        "label": {
+          "": "Email"
+        },
+        "order": 2,
+        "origin_class": "http://example.com/FormTest/first#Person",
+        "origin_shape": "http://example.com/FormTest/first#PersonShape",
+        "path": {
+          "iri": "http://example.com/FormTest/first#email",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.com/FormTest/first#email[0]"
+        ],
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ],
+    "label": {
+      "": "Register a person"
+    },
+    "shapes": [
+      "http://example.com/FormTest/first#PersonShape"
+    ],
+    "target_class": "http://example.com/FormTest/first#Person",
+    "title": "Register a person"
+  },
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.com/FormTest/first#name",
+        "label": {
+          "": "Name"
+        },
+        "min_count": 1,
+        "order": 0,
+        "origin_class": "http://example.com/FormTest/first#Organization",
+        "origin_shape": "http://example.com/FormTest/first#OrganizationShape",
+        "path": {
+          "iri": "http://example.com/FormTest/first#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.com/FormTest/first#name[0]"
+        ],
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ],
+    "label": {
+      "": "Organization"
+    },
+    "shapes": [
+      "http://example.com/FormTest/first#OrganizationShape"
+    ],
+    "target_class": "http://example.com/FormTest/first#Organization",
+    "title": "Organization"
+  }
+]

@@ -1,0 +1,47 @@
+#@ form:
+#@   title "Person record"
+#@   display first_name
+concept Person:
+  #@ form:
+  #@   label "First name"
+  #@   help "Given name"
+  #@   group "Identity"
+  #@   row 1
+  #@   col 1
+  has first_name: string
+
+  #@ form:
+  #@   group "Identity"
+  #@   row 1
+  #@   col 2
+  #@   placeholder "Doe"
+  has last_name: string
+
+  #@ form:
+  #@   widget textarea
+  #@   group "Contact info"
+  has bio: optional string
+
+  #@ form:
+  #@   widget email
+  has email: optional string
+
+  has born: optional date
+  has count: optional int
+  has grade: optional Grade
+  has employer: optional Org
+
+  #@ glossary:
+  #@   label="Name"
+  #@   label@fr="Nom"
+  #@   definition@en="Given name"
+  #@   definition@fr="Prénom"
+  has nick: optional string
+
+concept Org:
+  has name: string
+
+concept Grade:
+  one of:
+    A
+    B

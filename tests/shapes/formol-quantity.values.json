@@ -1,0 +1,14 @@
+{
+  "http://ex.org/P/model#C": {
+    "http://ex.org/P/model#d": [
+      {"kind": "term", "term": {"type": "literal", "value": "3.5", "datatype": "http://qudt.org/vocab/unit/M"}}
+    ],
+    "http://ex.org/P/model#ds": [
+      {"kind": "term", "term": {"type": "literal", "value": "1", "datatype": "http://qudt.org/vocab/unit/M"}},
+      {"kind": "term", "term": {"type": "literal", "value": "2", "datatype": "http://qudt.org/vocab/unit/M"}}
+    ],
+    "http://ex.org/P/model#f": [
+      {"kind": "term", "term": {"type": "literal", "value": "1.5", "datatype": "http://www.w3.org/2001/XMLSchema#double"}}
+    ]
+  }
+}

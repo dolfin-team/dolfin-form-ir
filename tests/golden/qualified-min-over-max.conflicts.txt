@@ -1,0 +1,1 @@
+field http://example.org/ns#address: qualified minimums exceed the maximum count: sh:qualifiedMinCount 1 (http://example.org/ns#PrimaryAddressShape), sh:qualifiedMinCount 1 (http://example.org/ns#BillingAddressShape), sh:maxCount 1 (_:http://example.org/ns#address[0])

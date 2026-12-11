@@ -1,0 +1,108 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://ex.org/P/model#name",
+        "label": {
+          "": "Name"
+        },
+        "order": 0,
+        "origin_class": "http://ex.org/P/model#Person",
+        "origin_shape": "http://ex.org/P/model#PersonShape",
+        "path": {
+          "iri": "http://ex.org/P/model#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://ex.org/P/model#name[0]"
+        ],
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ],
+    "label": {
+      "": "Person"
+    },
+    "shapes": [
+      "http://ex.org/P/model#PersonShape"
+    ],
+    "target_class": "http://ex.org/P/model#Person",
+    "title": "Person"
+  },
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://ex.org/P/model#salary",
+        "label": {
+          "": "Salary"
+        },
+        "order": 0,
+        "origin_class": "http://ex.org/P/model#Employee",
+        "origin_shape": "http://ex.org/P/model#EmployeeShape",
+        "path": {
+          "iri": "http://ex.org/P/model#salary",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://ex.org/P/model#salary[0]"
+        ],
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://ex.org/P/model#name",
+        "label": {
+          "": "Name"
+        },
+        "order": 1,
+        "origin_class": "http://ex.org/P/model#Person",
+        "origin_shape": "http://ex.org/P/model#PersonShape",
+        "path": {
+          "iri": "http://ex.org/P/model#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://ex.org/P/model#name[0]"
+        ],
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ],
+    "label": {
+      "": "Employee"
+    },
+    "shapes": [
+      "http://ex.org/P/model#EmployeeShape",
+      "http://ex.org/P/model#PersonShape"
+    ],
+    "target_class": "http://ex.org/P/model#Employee",
+    "title": "Employee"
+  }
+]

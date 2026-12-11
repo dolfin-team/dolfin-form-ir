@@ -1,0 +1,26 @@
+# Hand-written: owned nested subform via a blank sh:node, and via a named sh:node.
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix ui: <https://dolfin.dev/ui#> .
+
+ex:OrderShape a sh:NodeShape ;
+  sh:targetClass ex:Order ;
+  rdfs:label "Order" ;
+  sh:property [ sh:path ex:shippingAddress ; sh:name "Shipping address" ; sh:order 0 ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:class ex:Address ;
+                sh:node [ a sh:NodeShape ;
+                          sh:property [ sh:path ex:street ; sh:name "Street" ; sh:order 0 ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+                          sh:property [ sh:path ex:city ; sh:name "City" ; sh:order 1 ; sh:datatype xsd:string ] ] ] ;
+  sh:property [ sh:path ex:billingAddress ; sh:name "Billing address" ; sh:order 1 ; sh:maxCount 1 ;
+                sh:node ex:AddressShape ] .
+
+ex:AddressShape a sh:NodeShape ;
+  sh:targetClass ex:Address ;
+  rdfs:label "Postal address" ;
+  sh:property [ sh:path ex:street ; sh:name "Street" ; sh:order 0 ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:postalCode ; sh:name "Postal code" ; sh:order 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9]{5}$" ] ;
+  sh:property [ sh:path ex:city ; sh:name "City" ; sh:order 2 ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .

@@ -1,0 +1,81 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Address"
+          }
+        ],
+        "id": "http://example.org/ns#address",
+        "label": {
+          "": "Address"
+        },
+        "min_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonShape",
+        "path": {
+          "iri": "http://example.org/ns#address",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#address[0]",
+          "http://example.org/ns#BillingAddressSlot",
+          "http://example.org/ns#PrimaryAddressSlot"
+        ],
+        "slots": [
+          {
+            "constraints": [
+              {
+                "class": "http://example.org/ns#PrimaryAddress"
+              }
+            ],
+            "label": {
+              "": "Primary address"
+            },
+            "max_count": 1,
+            "min_count": 1,
+            "shape": "http://example.org/ns#PrimaryAddressShape",
+            "siblings": [
+              "http://example.org/ns#BillingAddressShape"
+            ]
+          },
+          {
+            "constraints": [
+              {
+                "class": "http://example.org/ns#BillingAddress"
+              }
+            ],
+            "label": {
+              "": "Billing"
+            },
+            "max_count": 1,
+            "shape": "http://example.org/ns#BillingAddressShape",
+            "siblings": [
+              "http://example.org/ns#PrimaryAddressShape"
+            ]
+          },
+          {
+            "label": {
+              "en": "Other",
+              "fr": "Autre"
+            }
+          }
+        ],
+        "value_kind": {
+          "class": "http://example.org/ns#Address",
+          "kind": "reference"
+        }
+      }
+    ],
+    "label": {
+      "": "Person"
+    },
+    "shapes": [
+      "http://example.org/ns#PersonShape"
+    ],
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person"
+  }
+]

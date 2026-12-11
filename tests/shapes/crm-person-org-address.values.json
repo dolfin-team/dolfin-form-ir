@@ -1,0 +1,38 @@
+{
+  "http://example.org/ns#Person": {
+    "http://example.org/ns#givenName": [
+      {"kind": "term", "term": {"type": "literal", "value": "Ada", "datatype": "http://www.w3.org/2001/XMLSchema#string"}}
+    ],
+    "http://example.org/ns#fullName": [
+      {
+        "kind": "term",
+        "term": {"type": "literal", "value": "Ada Lovelace", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "origin": "inferred",
+        "graph": "urn:graph:inferred",
+        "provenance": {
+          "s": "http://example.org/id/ada",
+          "p": "http://example.org/ns#fullName",
+          "o": {"Literal": {"value": "Ada Lovelace", "datatype": "http://www.w3.org/2001/XMLSchema#string", "lang": null}}
+        }
+      }
+    ],
+    "http://example.org/ns#status": [
+      {"kind": "term", "term": {"type": "iri", "value": "http://example.org/ns#Status_Active"}, "origin": "default"}
+    ],
+    "http://example.org/ns#active": [
+      {"kind": "term", "term": {"type": "literal", "value": "true", "datatype": "http://www.w3.org/2001/XMLSchema#boolean"}}
+    ],
+    "http://example.org/ns#worksFor": [
+      {
+        "kind": "draft",
+        "class": "http://example.org/ns#Organization",
+        "values": {
+          "http://example.org/ns#name": [
+            {"kind": "term", "term": {"type": "literal", "value": "Analytical Engines Ltd", "datatype": "http://www.w3.org/2001/XMLSchema#string"}}
+          ]
+        }
+      }
+    ],
+    "http://example.org/ns#role": []
+  }
+}

@@ -1,0 +1,12 @@
+# Hand-written: one named node shape with two property shapes on the same path,
+# sh:minCount 2 in one and sh:maxCount 1 in the other. The merge is unsatisfiable:
+# one field with min 2 / max 1, and merge_conflicts_turtle reports the build error.
+# The node shape must be a named IRI (merge_conflicts_turtle skips blank node shapes).
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:TicketShape a sh:NodeShape ;
+  sh:targetClass ex:Ticket ;
+  sh:property [ sh:path ex:code ; sh:name "Code" ; sh:order 0 ; sh:datatype xsd:string ; sh:minCount 2 ] ;
+  sh:property [ sh:path ex:code ; sh:order 1 ; sh:maxCount 1 ] .

@@ -1,0 +1,85 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "description": {
+          "en": "Full name",
+          "fr": "Nom complet"
+        },
+        "group": "http://example.org/ns#NamesGroup",
+        "id": "http://example.org/ns#name",
+        "label": {
+          "": "Name",
+          "en": "Name",
+          "fr": "Nom",
+          "it": "Nome"
+        },
+        "order": 0,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonShape",
+        "path": {
+          "iri": "http://example.org/ns#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#name[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "group": "http://example.org/ns#NamesGroup",
+        "id": "http://example.org/ns#nickname",
+        "label": {
+          "en": "Nickname",
+          "fr": "Surnom"
+        },
+        "order": 1,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonShape",
+        "path": {
+          "iri": "http://example.org/ns#nickname",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#nickname[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      }
+    ],
+    "groups": [
+      {
+        "id": "http://example.org/ns#NamesGroup",
+        "label": {
+          "en": "Names",
+          "fr": "Noms"
+        },
+        "order": 0
+      }
+    ],
+    "label": {
+      "en": "Person",
+      "fr": "Personne"
+    },
+    "shapes": [
+      "http://example.org/ns#PersonShape"
+    ],
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person"
+  }
+]

@@ -1,0 +1,23 @@
+# Hand-written: sh:PropertyGroup with non-contiguous sh:order, one unordered group, an ungrouped and an unordered field.
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix ui: <https://dolfin.dev/ui#> .
+
+ex:IdentityGroup a sh:PropertyGroup ; rdfs:label "Identity" ; sh:order 20 .
+ex:ContactGroup a sh:PropertyGroup ; rdfs:label "Contact" ; sh:order 5 .
+ex:WorkGroup a sh:PropertyGroup ; rdfs:label "Work" ; sh:order 10 .
+ex:MiscGroup a sh:PropertyGroup ; rdfs:label "Misc" .
+
+ex:ProfileShape a sh:NodeShape ;
+  sh:targetClass ex:Profile ;
+  sh:property [ sh:path ex:givenName ; sh:name "Given name" ; sh:group ex:IdentityGroup ; sh:order 10 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:email ; sh:name "Email" ; sh:group ex:ContactGroup ; sh:order 5 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:phone ; sh:name "Phone" ; sh:group ex:ContactGroup ; sh:order 20 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:employer ; sh:name "Employer" ; sh:group ex:WorkGroup ; sh:order 15 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:note ; sh:name "Note" ; sh:order 30 ; sh:datatype xsd:string ; dash:editor dash:TextAreaEditor ] ;
+  sh:property [ sh:path ex:nickname ; sh:name "Nickname" ; sh:group ex:IdentityGroup ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:tag ; sh:name "Tag" ; sh:group ex:MiscGroup ; sh:order 25 ; sh:datatype xsd:string ] .

@@ -1,0 +1,402 @@
+[
+  {
+    "capabilities": [
+      {
+        "construct": "sh:maxExclusive",
+        "path": "<http://example.org/ns#age>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:minInclusive",
+        "path": "<http://example.org/ns#age>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:minInclusive",
+        "path": "<http://example.org/ns#birthDate>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:maxInclusive",
+        "path": "<http://example.org/ns#height>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:minExclusive",
+        "path": "<http://example.org/ns#height>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:pattern",
+        "path": "<http://example.org/ns#homepage>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:languageIn",
+        "path": "<http://example.org/ns#motto>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:uniqueLang",
+        "path": "<http://example.org/ns#motto>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:maxLength",
+        "path": "<http://example.org/ns#name>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:minLength",
+        "path": "<http://example.org/ns#name>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      },
+      {
+        "construct": "sh:pattern",
+        "path": "<http://example.org/ns#name>",
+        "shape": "http://example.org/ns#LiteralsShape",
+        "treatment": "validated_only"
+      }
+    ],
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          },
+          {
+            "pattern": "^[A-Z]"
+          },
+          {
+            "min_length": 1
+          },
+          {
+            "max_length": 80
+          }
+        ],
+        "id": "http://example.org/ns#name",
+        "label": {
+          "": "Name"
+        },
+        "max_count": 1,
+        "min_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#name[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+          }
+        ],
+        "id": "http://example.org/ns#motto",
+        "label": {
+          "": "Motto"
+        },
+        "order": 1,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#motto",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#motto[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+          },
+          {
+            "min_inclusive": "0"
+          },
+          {
+            "max_exclusive": "150"
+          }
+        ],
+        "id": "http://example.org/ns#age",
+        "label": {
+          "": "Age"
+        },
+        "max_count": 1,
+        "order": 2,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#age",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#age[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "kind": "literal"
+        },
+        "widget": "https://dolfin.dev/ui#NumberFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+          },
+          {
+            "max_inclusive": "3.5"
+          },
+          {
+            "min_exclusive": "0.0"
+          }
+        ],
+        "id": "http://example.org/ns#height",
+        "label": {
+          "": "Height"
+        },
+        "max_count": 1,
+        "order": 3,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#height",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#height[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "kind": "literal"
+        },
+        "widget": "https://dolfin.dev/ui#NumberFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#double"
+          }
+        ],
+        "id": "http://example.org/ns#score",
+        "label": {
+          "": "Score"
+        },
+        "order": 4,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#score",
+          "kind": "predicate"
+        },
+        "severity": "warning",
+        "shapes": [
+          "_:http://example.org/ns#score[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#double",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ],
+        "id": "http://example.org/ns#active",
+        "label": {
+          "": "Active"
+        },
+        "max_count": 1,
+        "order": 5,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#active",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#active[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#BooleanSelectEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#date"
+          },
+          {
+            "min_inclusive": "2000-01-01"
+          }
+        ],
+        "id": "http://example.org/ns#birthDate",
+        "label": {
+          "": "Birth date"
+        },
+        "order": 6,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#birthDate",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#birthDate[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#date",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#DatePickerEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+          }
+        ],
+        "editable": "read_only",
+        "id": "http://example.org/ns#createdAt",
+        "label": {
+          "": "Created at"
+        },
+        "max_count": 1,
+        "order": 7,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#createdAt",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#createdAt[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#DateTimePickerEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#time"
+          }
+        ],
+        "id": "http://example.org/ns#opensAt",
+        "label": {
+          "": "Opens at"
+        },
+        "order": 8,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#opensAt",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#opensAt[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#time",
+          "kind": "literal"
+        },
+        "widget": "https://dolfin.dev/ui#TimePickerEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#duration"
+          }
+        ],
+        "id": "http://example.org/ns#timeout",
+        "label": {
+          "": "Timeout"
+        },
+        "order": 9,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#timeout",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#timeout[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#duration",
+          "kind": "literal"
+        },
+        "widget": "https://dolfin.dev/ui#DurationEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#anyURI"
+          },
+          {
+            "pattern": "^https?://"
+          }
+        ],
+        "id": "http://example.org/ns#homepage",
+        "label": {
+          "": "Homepage"
+        },
+        "order": 10,
+        "origin_class": "http://example.org/ns#Literals",
+        "origin_shape": "http://example.org/ns#LiteralsShape",
+        "path": {
+          "iri": "http://example.org/ns#homepage",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#homepage[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#anyURI",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ],
+    "label": {
+      "": "Literals"
+    },
+    "shapes": [
+      "http://example.org/ns#LiteralsShape"
+    ],
+    "target_class": "http://example.org/ns#Literals",
+    "title": "Literals"
+  }
+]

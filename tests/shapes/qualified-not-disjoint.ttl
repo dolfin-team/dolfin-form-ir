@@ -1,0 +1,18 @@
+# Hand-written: sample qualified-disjoint without sh:qualifiedValueShapesDisjoint.
+# No slots: the field stays validation only, its sh:qualifiedValueShape report
+# entry carries reason not_disjoint.
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+  sh:property [ sh:path ex:address ; sh:name "Address" ; sh:order 0 ; sh:class ex:Address ; sh:minCount 1 ] ;
+  sh:property ex:PrimaryAddressSlot , ex:BillingAddressSlot .
+
+ex:PrimaryAddressSlot sh:path ex:address ; sh:qualifiedValueShape ex:PrimaryAddressShape ;
+  sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 .
+ex:BillingAddressSlot sh:path ex:address ; sh:qualifiedValueShape ex:BillingAddressShape ;
+  sh:qualifiedMaxCount 1 .
+
+ex:PrimaryAddressShape sh:class ex:PrimaryAddress ; sh:name "Primary address" ; sh:order 0 .
+ex:BillingAddressShape sh:class ex:BillingAddress ; sh:name "Billing" ; sh:order 1 .

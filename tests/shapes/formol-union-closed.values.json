@@ -1,0 +1,20 @@
+{
+  "http://ex.org/P/model#C": {
+    "http://ex.org/P/model#owner": [
+      {"kind": "draft", "class": "http://ex.org/P/model#B"}
+    ],
+    "http://ex.org/P/model#color": [
+      {"kind": "term", "term": {"type": "iri", "value": "http://ex.org/P/model#Color_Red"}}
+    ],
+    "http://ex.org/P/model#friend": [
+      {"kind": "term", "term": {"type": "iri", "value": "http://ex.org/data/a1"}}
+    ],
+    "http://ex.org/P/model#tags": [
+      {"kind": "term", "term": {"type": "literal", "value": "red", "datatype": "http://www.w3.org/2001/XMLSchema#string"}},
+      {"kind": "term", "term": {"type": "literal", "value": "blue", "datatype": "http://www.w3.org/2001/XMLSchema#string"}}
+    ],
+    "http://ex.org/P/model#active": [
+      {"kind": "term", "term": {"type": "literal", "value": "true", "datatype": "http://www.w3.org/2001/XMLSchema#boolean"}}
+    ]
+  }
+}

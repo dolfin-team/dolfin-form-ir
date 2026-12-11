@@ -1,0 +1,65 @@
+[
+  {
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person",
+    "shapes": [
+      "http://example.org/ns#PersonShape"
+    ],
+    "fields": [
+      {
+        "id": "http://example.org/ns#address",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://example.org/ns#address"
+        },
+        "label": {
+          "": "Address"
+        },
+        "order": 0,
+        "value_kind": {
+          "kind": "reference",
+          "class": "http://example.org/ns#Address"
+        },
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Address"
+          }
+        ],
+        "max_count": 1,
+        "unsatisfiable": true,
+        "slots": [
+          {
+            "shape": "http://example.org/ns#PrimaryAddressShape",
+            "label": {
+              "": "Primary address"
+            },
+            "constraints": [
+              {
+                "class": "http://example.org/ns#PrimaryAddress"
+              }
+            ],
+            "siblings": [
+              "http://example.org/ns#BillingAddressShape"
+            ],
+            "min_count": 1
+          },
+          {
+            "shape": "http://example.org/ns#BillingAddressShape",
+            "label": {
+              "": "Billing"
+            },
+            "constraints": [
+              {
+                "class": "http://example.org/ns#BillingAddress"
+              }
+            ],
+            "siblings": [
+              "http://example.org/ns#PrimaryAddressShape"
+            ],
+            "min_count": 1
+          }
+        ]
+      }
+    ]
+  }
+]

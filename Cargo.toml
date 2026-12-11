@@ -1,0 +1,39 @@
+[package]
+name = "dolfin-form-ir"
+version = "0.1.0"
+edition = "2024"
+description = "Form IR for Dolfin: form specs derived from SHACL shapes, read by form runtimes"
+license = "MIT"
+keywords = ["semantic-web", "ontology", "dolfin", "knowledge-graph", "language"]
+categories = ["compilers", "parsing"]
+homepage = "https://www.dolfin.fr"
+repository = "https://github.com/dolfin-team/dolfin-form-ir"
+readme = "README.md"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+dolfin-ir = { version = "0.1.0" }
+# JSON→RDF object typing (`json_rdf`) + `scalar_term` (pure Rust, wasm-safe). No features, like irukame.
+oxrdf = "0.3.3"
+dolfin-units = { version = "0.2.0", default-features = false }
+# The default-value converter (`default_value`) parses temporal text (wasm-safe).
+dolfin-datetime = { version = "0.2.1", default-features = false }
+serde_json = { version = "1" }
+# `derive`: SHACL → FormSpec (server side, Agrafe). Never in the wasm build.
+shacl = { package = "dolfin-shacl", version = "0.1.0", optional = true }
+thiserror = { version = "2.0.18", optional = true }
+rdfs-hierarchy = { version = "0.1.0", optional = true }
+
+[features]
+derive = ["dep:shacl", "dep:thiserror", "dep:rdfs-hierarchy"]
+
+# oxrdf -> rand 0.9 -> getrandom 0.3: needs the workspace `wasm_js` feature.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.3", features = ["wasm_js"] }
+
+[dev-dependencies]
+serde_json = { version = "1" }
+# Parses every generated `load_query` in tests.
+spargebra = "0.4"
+# Runs table_query SPARQL in tests (same engine as Agrafe); never in [dependencies] / wasm.
+oxigraph = { version = "0.5", default-features = false }

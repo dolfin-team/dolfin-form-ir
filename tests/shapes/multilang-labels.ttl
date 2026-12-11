@@ -1,0 +1,19 @@
+# Hand-written: sh:name / sh:description / group and node labels in several languages.
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix ui: <https://dolfin.dev/ui#> .
+
+ex:NamesGroup a sh:PropertyGroup ; rdfs:label "Names"@en, "Noms"@fr ; sh:order 0 .
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+  rdfs:label "Person"@en, "Personne"@fr ;
+  sh:property [ sh:path ex:name ; sh:group ex:NamesGroup ; sh:order 0 ; sh:datatype xsd:string ;
+                sh:name "Name"@en, "Nom"@fr, "Nome"@it, "Name" ;
+                sh:description "Full name"@en, "Nom complet"@fr ] ;
+  sh:property [ sh:path ex:nickname ; sh:group ex:NamesGroup ; sh:order 1 ; sh:datatype xsd:string ;
+                sh:name "Nickname"@en, "Surnom"@fr ] .

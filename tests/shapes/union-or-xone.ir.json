@@ -1,0 +1,32 @@
+[
+  {
+    "target_class": "http://example.org/ns#Thing",
+    "title": "Thing",
+    "shapes": ["http://example.org/ns#ThingShape"],
+    "fields": [
+      { "id": "http://example.org/ns#author",
+        "path": { "kind": "predicate", "iri": "http://example.org/ns#author" },
+        "label": { "": "Author" }, "order": 0,
+        "value_kind": { "kind": "union",
+          "kinds": [ { "kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string" },
+                     { "kind": "reference", "class": "http://example.org/ns#Person" } ],
+          "labels": [ {}, { "en": "Person" } ] } },
+      { "id": "http://example.org/ns#code",
+        "path": { "kind": "predicate", "iri": "http://example.org/ns#code" },
+        "label": { "": "Code" }, "order": 1, "max_count": 1,
+        "value_kind": { "kind": "union",
+          "kinds": [ { "kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#integer" },
+                     { "kind": "enum", "members": [ { "iri": "http://example.org/ns#A" }, { "iri": "http://example.org/ns#B" } ] } ],
+          "exclusive": true,
+          "labels": [ { "": "Number" }, { "": "Letter" } ] } },
+      { "id": "http://example.org/ns#tag",
+        "path": { "kind": "predicate", "iri": "http://example.org/ns#tag" },
+        "label": { "": "Tag" }, "order": 2,
+        "value_kind": { "kind": "union",
+          "kinds": [ { "kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string" },
+                     { "kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date" },
+                     { "kind": "reference", "class": "http://example.org/ns#Person" } ],
+          "labels": [ {}, {}, { "en": "Person" } ] } }
+    ]
+  }
+]

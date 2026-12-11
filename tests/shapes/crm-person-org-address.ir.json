@@ -1,0 +1,340 @@
+[
+  {
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person",
+    "shapes": ["http://example.org/ns#PersonShape"],
+    "groups": [
+      {"id": "http://example.org/ns#IdentityGroup", "label": {"en": "Identity", "fr": "Identité"}, "order": 0},
+      {"id": "http://example.org/ns#ContactGroup", "label": {"en": "Contact"}, "order": 1}
+    ],
+    "fields": [
+      {
+        "id": "http://example.org/ns#givenName",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#givenName"},
+        "label": {"en": "Given name"},
+        "order": 0,
+        "group": "http://example.org/ns#IdentityGroup",
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#familyName",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#familyName"},
+        "label": {"en": "Family name"},
+        "order": 1,
+        "group": "http://example.org/ns#IdentityGroup",
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#fullName",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#fullName"},
+        "label": {"en": "Full name"},
+        "order": 2,
+        "group": "http://example.org/ns#IdentityGroup",
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "editable": "computed"
+      },
+      {
+        "id": "http://example.org/ns#birthDate",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#birthDate"},
+        "label": {"en": "Birth date"},
+        "order": 3,
+        "group": "http://example.org/ns#IdentityGroup",
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#date"}],
+        "widget": "http://datashapes.org/dash#DatePickerEditor"
+      },
+      {
+        "id": "http://example.org/ns#email",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#email"},
+        "label": {"en": "Email"},
+        "order": 4,
+        "group": "http://example.org/ns#ContactGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [
+          {"datatype": "http://www.w3.org/2001/XMLSchema#string"},
+          {"pattern": "^[^@]+@[^@]+$"}
+        ],
+        "widget": "https://dolfin.dev/ui#EmailFieldEditor"
+      },
+      {
+        "id": "http://example.org/ns#homeAddress",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#homeAddress"},
+        "label": {"en": "Home address"},
+        "order": 5,
+        "group": "http://example.org/ns#ContactGroup",
+        "max_count": 1,
+        "value_kind": {
+          "kind": "nested",
+          "spec": {
+            "target_class": "http://example.org/ns#Address",
+            "title": "Address",
+            "fields": [
+              {
+                "id": "http://example.org/ns#street",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#street"},
+                "label": {"en": "Street"},
+                "order": 0,
+                "min_count": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+              },
+              {
+                "id": "http://example.org/ns#city",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#city"},
+                "label": {"en": "City"},
+                "order": 1,
+                "min_count": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+              }
+            ]
+          }
+        },
+        "constraints": [{"class": "http://example.org/ns#Address"}]
+      },
+      {
+        "id": "http://example.org/ns#worksFor",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#worksFor"},
+        "label": {"en": "Works for"},
+        "order": 6,
+        "max_count": 1,
+        "value_kind": {"kind": "reference", "class": "http://example.org/ns#Organization"},
+        "constraints": [{"class": "http://example.org/ns#Organization"}],
+        "widget": "http://datashapes.org/dash#InstancesSelectEditor"
+      },
+      {
+        "id": "http://example.org/ns#role",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#role"},
+        "label": {"en": "Role"},
+        "order": 7,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {"iri": "http://example.org/ns#Role_Admin", "label": {"en": "Administrator"}},
+            {"iri": "http://example.org/ns#Role_Member", "label": {"en": "Member"}}
+          ]
+        },
+        "constraints": [
+          {"in": [
+            {"type": "iri", "value": "http://example.org/ns#Role_Admin"},
+            {"type": "iri", "value": "http://example.org/ns#Role_Member"}
+          ]}
+        ],
+        "widget": "http://datashapes.org/dash#EnumSelectEditor"
+      },
+      {
+        "id": "http://example.org/ns#status",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#status"},
+        "label": {"en": "Status"},
+        "order": 8,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {"iri": "http://example.org/ns#Status_Active"},
+            {"iri": "http://example.org/ns#Status_Inactive"}
+          ]
+        },
+        "constraints": [
+          {"in": [
+            {"type": "iri", "value": "http://example.org/ns#Status_Active"},
+            {"type": "iri", "value": "http://example.org/ns#Status_Inactive"}
+          ]}
+        ],
+        "default_value": [{"type": "iri", "value": "http://example.org/ns#Status_Active"}],
+        "widget": "http://datashapes.org/dash#EnumSelectEditor"
+      },
+      {
+        "id": "http://example.org/ns#active",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#active"},
+        "label": {"en": "Active"},
+        "order": 9,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#boolean"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#boolean"}],
+        "widget": "http://datashapes.org/dash#BooleanSelectEditor"
+      }
+    ]
+  },
+  {
+    "target_class": "http://example.org/ns#Organization",
+    "title": "Organization",
+    "shapes": ["http://example.org/ns#OrganizationShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#name",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#name"},
+        "label": {"en": "Name"},
+        "order": 0,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#legalForm",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#legalForm"},
+        "label": {"en": "Legal form"},
+        "order": 1,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {"iri": "http://example.org/ns#LegalForm_SA"},
+            {"iri": "http://example.org/ns#LegalForm_SARL"}
+          ]
+        },
+        "constraints": [
+          {"in": [
+            {"type": "iri", "value": "http://example.org/ns#LegalForm_SA"},
+            {"type": "iri", "value": "http://example.org/ns#LegalForm_SARL"}
+          ]}
+        ],
+        "widget": "http://datashapes.org/dash#EnumSelectEditor"
+      },
+      {
+        "id": "http://example.org/ns#hasAddress",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#hasAddress"},
+        "label": {"en": "Address"},
+        "order": 2,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "nested",
+          "spec": {
+            "target_class": "http://example.org/ns#Address",
+            "title": "Address",
+            "shapes": ["http://example.org/ns#AddressShape"],
+            "fields": [
+              {
+                "id": "http://example.org/ns#street",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#street"},
+                "label": {"en": "Street"},
+                "order": 0,
+                "min_count": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+              },
+              {
+                "id": "http://example.org/ns#postalCode",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#postalCode"},
+                "label": {"en": "Postal code"},
+                "order": 1,
+                "max_count": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [
+                  {"datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                  {"pattern": "^[0-9]{5}$"}
+                ]
+              },
+              {
+                "id": "http://example.org/ns#city",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#city"},
+                "label": {"en": "City"},
+                "order": 2,
+                "min_count": 1,
+                "max_count": 1,
+                "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+                "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+              },
+              {
+                "id": "http://example.org/ns#country",
+                "path": {"kind": "predicate", "iri": "http://example.org/ns#country"},
+                "label": {"en": "Country"},
+                "order": 3,
+                "max_count": 1,
+                "value_kind": {
+                  "kind": "enum",
+                  "members": [
+                    {"iri": "http://example.org/ns#Country_FR"},
+                    {"iri": "http://example.org/ns#Country_DE"},
+                    {"iri": "http://example.org/ns#Country_IT"}
+                  ]
+                },
+                "constraints": [
+                  {"in": [
+                    {"type": "iri", "value": "http://example.org/ns#Country_FR"},
+                    {"type": "iri", "value": "http://example.org/ns#Country_DE"},
+                    {"type": "iri", "value": "http://example.org/ns#Country_IT"}
+                  ]}
+                ],
+                "widget": "http://datashapes.org/dash#EnumSelectEditor"
+              }
+            ]
+          }
+        },
+        "constraints": [{"node": "http://example.org/ns#AddressShape"}]
+      }
+    ]
+  },
+  {
+    "target_class": "http://example.org/ns#Address",
+    "title": "Address",
+    "shapes": ["http://example.org/ns#AddressShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#street",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#street"},
+        "label": {"en": "Street"},
+        "order": 0,
+        "min_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#postalCode",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#postalCode"},
+        "label": {"en": "Postal code"},
+        "order": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [
+          {"datatype": "http://www.w3.org/2001/XMLSchema#string"},
+          {"pattern": "^[0-9]{5}$"}
+        ]
+      },
+      {
+        "id": "http://example.org/ns#city",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#city"},
+        "label": {"en": "City"},
+        "order": 2,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#country",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#country"},
+        "label": {"en": "Country"},
+        "order": 3,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {"iri": "http://example.org/ns#Country_FR"},
+            {"iri": "http://example.org/ns#Country_DE"},
+            {"iri": "http://example.org/ns#Country_IT"}
+          ]
+        },
+        "constraints": [
+          {"in": [
+            {"type": "iri", "value": "http://example.org/ns#Country_FR"},
+            {"type": "iri", "value": "http://example.org/ns#Country_DE"},
+            {"type": "iri", "value": "http://example.org/ns#Country_IT"}
+          ]}
+        ],
+        "widget": "http://datashapes.org/dash#EnumSelectEditor"
+      }
+    ]
+  }
+]

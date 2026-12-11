@@ -1,0 +1,46 @@
+[
+  {
+    "target_class": "http://ex.org/P/model#Person",
+    "title": "Person",
+    "shapes": ["http://ex.org/P/model#PersonShape"],
+    "fields": [
+      {
+        "id": "http://ex.org/P/model#name",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#name"},
+        "label": {"": "Name"},
+        "order": 0,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      }
+    ]
+  },
+  {
+    "target_class": "http://ex.org/P/model#Employee",
+    "title": "Employee",
+    "shapes": ["http://ex.org/P/model#EmployeeShape", "http://ex.org/P/model#PersonShape"],
+    "fields": [
+      {
+        "id": "http://ex.org/P/model#salary",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#salary"},
+        "label": {"": "Salary"},
+        "order": 0,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      },
+      {
+        "id": "http://ex.org/P/model#name",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#name"},
+        "label": {"": "Name"},
+        "order": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      }
+    ]
+  }
+]

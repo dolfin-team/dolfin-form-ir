@@ -1,0 +1,18 @@
+# Hand-written: two disjoint qualified shapes whose sh:qualifiedMinCount sum (2)
+# exceeds the field sh:maxCount 1. Build error QualifiedMinOverMax; the field
+# keeps both slots (no Other) and is unsatisfiable.
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+  sh:property [ sh:path ex:address ; sh:name "Address" ; sh:order 0 ; sh:class ex:Address ; sh:maxCount 1 ] ;
+  sh:property ex:PrimaryAddressSlot , ex:BillingAddressSlot .
+
+ex:PrimaryAddressSlot sh:path ex:address ; sh:qualifiedValueShape ex:PrimaryAddressShape ;
+  sh:qualifiedMinCount 1 ; sh:qualifiedValueShapesDisjoint true .
+ex:BillingAddressSlot sh:path ex:address ; sh:qualifiedValueShape ex:BillingAddressShape ;
+  sh:qualifiedMinCount 1 ; sh:qualifiedValueShapesDisjoint true .
+
+ex:PrimaryAddressShape sh:class ex:PrimaryAddress ; sh:name "Primary address" ; sh:order 0 .
+ex:BillingAddressShape sh:class ex:BillingAddress ; sh:name "Billing" ; sh:order 1 .

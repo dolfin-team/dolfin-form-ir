@@ -1,0 +1,33 @@
+# irukame SHACL output, UNMODIFIED below these comment lines.
+# Source: Dolfin transcription of Formol test build_triples_emits_inherited_property (Rust-built, so model.dlf).
+# Input: rust/dolfin-form-ir/tests/shapes/formol-src/formol-inherited/
+# Produced 2026-11-28 with (from rust/):
+#   cargo run -q -p radeau -- build <abs>/dolfin-form-ir/tests/shapes/formol-src/formol-inherited --emit shacl --base-iri http://ex.org/P --no-comments -o <abs>/dolfin-form-ir/tests/shapes/formol-inherited.ttl
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+@prefix : <http://ex.org/P#> .
+@prefix model: <http://ex.org/P/model#> .
+@prefix math: <http://www.w3.org/2000/10/swap/math#> .
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
+
+model:PersonShape a sh:NodeShape
+  ; sh:targetClass model:Person
+  ; sh:property [ sh:path model:name ; sh:datatype xsd:string ; sh:name "Name" ; sh:order 0 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  .
+
+model:Employee rdfs:subClassOf model:Person .
+model:EmployeeShape a sh:NodeShape
+  ; sh:targetClass model:Employee
+  ; sh:node model:PersonShape
+  ; sh:property [ sh:path model:salary ; sh:datatype xsd:string ; sh:name "Salary" ; sh:order 0 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  .
+

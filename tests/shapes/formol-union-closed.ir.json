@@ -1,0 +1,79 @@
+[
+  {
+    "target_class": "http://ex.org/P/model#C",
+    "title": "C",
+    "shapes": ["http://ex.org/P/model#CShape"],
+    "fields": [
+      {
+        "id": "http://ex.org/P/model#owner",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#owner"},
+        "label": {"": "Owner"},
+        "order": 0,
+        "value_kind": {
+          "kind": "union",
+          "kinds": [
+            {"kind": "reference", "class": "http://ex.org/P/model#A"},
+            {"kind": "reference", "class": "http://ex.org/P/model#B"}
+          ]
+        },
+        "widget": "http://datashapes.org/dash#InstancesSelectEditor",
+        "viewer": "http://datashapes.org/dash#LabelViewer"
+      },
+      {
+        "id": "http://ex.org/P/model#color",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#color"},
+        "label": {"": "Color"},
+        "order": 1,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {"iri": "http://ex.org/P/model#Color_Red"},
+            {"iri": "http://ex.org/P/model#Color_Green"}
+          ]
+        },
+        "constraints": [
+          {"in": [
+            {"type": "iri", "value": "http://ex.org/P/model#Color_Red"},
+            {"type": "iri", "value": "http://ex.org/P/model#Color_Green"}
+          ]},
+          {"class": "http://ex.org/P/model#Color"}
+        ],
+        "widget": "http://datashapes.org/dash#EnumSelectEditor",
+        "viewer": "http://datashapes.org/dash#LabelViewer"
+      },
+      {
+        "id": "http://ex.org/P/model#friend",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#friend"},
+        "label": {"": "Friend"},
+        "order": 2,
+        "value_kind": {"kind": "reference", "class": "http://ex.org/P/model#A"},
+        "constraints": [{"class": "http://ex.org/P/model#A"}],
+        "widget": "http://datashapes.org/dash#InstancesSelectEditor",
+        "viewer": "http://datashapes.org/dash#LabelViewer"
+      },
+      {
+        "id": "http://ex.org/P/model#tags",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#tags"},
+        "label": {"": "Tags"},
+        "order": 3,
+        "min_count": 1,
+        "max_count": 3,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      },
+      {
+        "id": "http://ex.org/P/model#active",
+        "path": {"kind": "predicate", "iri": "http://ex.org/P/model#active"},
+        "label": {"": "Active"},
+        "order": 4,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#boolean"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#boolean"}],
+        "widget": "http://datashapes.org/dash#BooleanSelectEditor"
+      }
+    ]
+  }
+]

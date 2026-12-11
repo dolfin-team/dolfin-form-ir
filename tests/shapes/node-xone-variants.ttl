@@ -1,0 +1,24 @@
+# Hand-written: node-level sh:xone of two blank member shapes (variant form, plan §Step 8),
+# a common field (amount), and a path shared by both variants (holder).
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:PaymentShape a sh:NodeShape ;
+  sh:targetClass ex:Payment ;
+  sh:name "Payment" ;
+  sh:property [ sh:path ex:amount ; sh:name "Amount" ; sh:order 0 ;
+                sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:xone (
+    [ sh:name "Card" ;
+      sh:property [ sh:path ex:cardNumber ; sh:name "Card number" ; sh:order 0 ;
+                    sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                  [ sh:path ex:holder ; sh:name "Holder" ; sh:order 1 ;
+                    sh:datatype xsd:string ; sh:maxCount 1 ] ]
+    [ sh:name "Bank transfer" ;
+      sh:property [ sh:path ex:iban ; sh:name "IBAN" ; sh:order 0 ;
+                    sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+                    sh:pattern "^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$" ] ,
+                  [ sh:path ex:holder ; sh:name "Holder" ; sh:order 1 ;
+                    sh:datatype xsd:string ; sh:maxCount 1 ] ]
+  ) .

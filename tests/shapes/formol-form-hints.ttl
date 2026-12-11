@@ -1,0 +1,49 @@
+# irukame SHACL output, UNMODIFIED below these comment lines.
+# Source: trimmed copy of MAIN in irukame/tests/shacl_form_hints.rs (no derived field: Raft makes a sh:SPARQLFunction for it).
+# Input: rust/dolfin-form-ir/tests/shapes/formol-src/formol-form-hints/
+# Produced 2026-11-30 with (from rust/):
+#   cargo run -q -p radeau -- build <abs>/dolfin-form-ir/tests/shapes/formol-src/formol-form-hints --emit shacl --base-iri http://ex.org/P --no-comments -o <abs>/dolfin-form-ir/tests/shapes/formol-form-hints.ttl
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+@prefix : <http://ex.org/P#> .
+@prefix model: <http://ex.org/P/model#> .
+@prefix math: <http://www.w3.org/2000/10/swap/math#> .
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
+
+model:PersonShape a sh:NodeShape
+  ; sh:targetClass model:Person
+  ; sh:property [ sh:path model:first_name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:name "First name" ; sh:description "Given name" ; sh:order 101 ; sh:group model:PersonShapeGroup_Identity ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  ; sh:property [ sh:path model:last_name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:name "Last name" ; sh:order 102 ; sh:group model:PersonShapeGroup_Identity ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  ; sh:property [ sh:path model:bio ; sh:datatype xsd:string ; sh:name "Bio" ; sh:order 2 ; sh:group model:PersonShapeGroup_Contact_20info ; dash:editor dash:TextAreaEditor ; dash:singleLine false ]
+  ; sh:property [ sh:path model:email ; sh:datatype xsd:string ; sh:name "Email" ; sh:order 3 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  ; sh:property [ sh:path model:born ; sh:datatype xsd:date ; sh:name "Born" ; sh:order 4 ; dash:editor dash:DatePickerEditor ]
+  ; sh:property [ sh:path model:count ; sh:datatype xsd:integer ; sh:name "Count" ; sh:order 5 ; dash:editor dash:TextFieldEditor ]
+  ; sh:property [ sh:path model:grade ; sh:class model:Grade ; sh:name "Grade" ; sh:order 6 ; dash:editor <https://dolfin.dev/ui#RadioButtonGroupEditor> ; dash:viewer dash:LabelViewer ]
+  ; sh:property [ sh:path model:employer ; sh:class model:Org ; sh:name "Employer" ; sh:order 7 ; dash:editor dash:InstancesSelectEditor ; dash:viewer dash:LabelViewer ]
+  ; sh:property [ sh:path model:nick ; sh:datatype xsd:string ; sh:name "Name", "Nom"@fr ; sh:description "Given name"@en, "Prénom"@fr ; sh:order 8 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  ; rdfs:label "Person record"
+  .
+
+model:PersonShapeGroup_Identity a sh:PropertyGroup ; rdfs:label "Identity" ; sh:order 0 .
+
+model:PersonShapeGroup_Contact_20info a sh:PropertyGroup ; rdfs:label "Contact info" ; sh:order 1 .
+
+model:OrgShape a sh:NodeShape
+  ; sh:targetClass model:Org
+  ; sh:property [ sh:path model:name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:name "Name" ; sh:order 0 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  .
+
+model:GradeShape a sh:NodeShape
+  ; sh:targetClass model:Grade
+  ; sh:in ( model:Grade_A model:Grade_B )
+  .
+

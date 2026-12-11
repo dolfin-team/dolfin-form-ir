@@ -1,0 +1,21 @@
+# Hand-written: closed lists via sh:in (IRIs with labels, string literals, integer literals).
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix ui: <https://dolfin.dev/ui#> .
+
+ex:Draft rdfs:label "Draft"@en, "Brouillon"@fr .
+ex:Active rdfs:label "Active"@en, "Actif"@fr .
+ex:Closed rdfs:label "Closed"@en, "Fermé"@fr .
+
+ex:TicketShape a sh:NodeShape ;
+  sh:targetClass ex:Ticket ;
+  sh:property [ sh:path ex:status ; sh:name "Status" ; sh:order 0 ; sh:in ( ex:Draft ex:Active ex:Closed ) ;
+                sh:minCount 1 ; sh:maxCount 1 ; dash:editor dash:EnumSelectEditor ] ;
+  sh:property [ sh:path ex:size ; sh:name "Size" ; sh:order 1 ; sh:datatype xsd:string ; sh:in ( "S" "M" "L" ) ;
+                sh:maxCount 1 ; dash:editor ui:RadioButtonGroupEditor ] ;
+  sh:property [ sh:path ex:priority ; sh:name "Priority" ; sh:order 2 ; sh:datatype xsd:integer ; sh:in ( 1 2 3 ) ;
+                sh:maxCount 1 ; dash:editor dash:EnumSelectEditor ] .

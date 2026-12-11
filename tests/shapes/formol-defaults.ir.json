@@ -1,0 +1,236 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.com/FormTest/model#name",
+        "label": {
+          "": "Name"
+        },
+        "min_count": 1,
+        "order": 0,
+        "path": {
+          "iri": "http://example.com/FormTest/model#name",
+          "kind": "predicate"
+        },
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ],
+    "shapes": [
+      "http://example.com/FormTest/model#OrgShape"
+    ],
+    "target_class": "http://example.com/FormTest/model#Org",
+    "title": "Org"
+  },
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ],
+        "default_value": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+            "type": "literal",
+            "value": "5"
+          }
+        ],
+        "id": "http://example.com/FormTest/model#n",
+        "label": {
+          "": "N"
+        },
+        "order": 0,
+        "path": {
+          "iri": "http://example.com/FormTest/model#n",
+          "kind": "predicate"
+        },
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "default_value": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string",
+            "type": "literal",
+            "value": "Paris, France"
+          }
+        ],
+        "id": "http://example.com/FormTest/model#city",
+        "label": {
+          "": "City"
+        },
+        "order": 1,
+        "path": {
+          "iri": "http://example.com/FormTest/model#city",
+          "kind": "predicate"
+        },
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "in": [
+              {
+                "type": "iri",
+                "value": "http://example.com/FormTest/model#Grade_A"
+              },
+              {
+                "type": "iri",
+                "value": "http://example.com/FormTest/model#Grade_B"
+              }
+            ]
+          },
+          {
+            "class": "http://example.com/FormTest/model#Grade"
+          }
+        ],
+        "default_value": [
+          {
+            "type": "iri",
+            "value": "http://example.com/FormTest/model#Grade_B"
+          }
+        ],
+        "id": "http://example.com/FormTest/model#grade",
+        "label": {
+          "": "Grade"
+        },
+        "order": 2,
+        "path": {
+          "iri": "http://example.com/FormTest/model#grade",
+          "kind": "predicate"
+        },
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {
+              "iri": "http://example.com/FormTest/model#Grade_A"
+            },
+            {
+              "iri": "http://example.com/FormTest/model#Grade_B"
+            }
+          ]
+        },
+        "viewer": "http://datashapes.org/dash#LabelViewer",
+        "widget": "https://dolfin.dev/ui#RadioButtonGroupEditor"
+      },
+      {
+        "constraints": [
+          {
+            "class": "http://example.com/FormTest/model#Org"
+          }
+        ],
+        "default_value": [
+          {
+            "type": "iri",
+            "value": "http://example.com/FormTest/model#acme"
+          }
+        ],
+        "id": "http://example.com/FormTest/model#org",
+        "label": {
+          "": "Org"
+        },
+        "order": 3,
+        "path": {
+          "iri": "http://example.com/FormTest/model#org",
+          "kind": "predicate"
+        },
+        "value_kind": {
+          "class": "http://example.com/FormTest/model#Org",
+          "kind": "reference"
+        },
+        "viewer": "http://datashapes.org/dash#LabelViewer",
+        "widget": "http://datashapes.org/dash#InstancesSelectEditor"
+      },
+      {
+        "constraints": [
+          {
+            "other": {
+              "json": "{\"message\":\"a length quantity (dimension L1)\"}",
+              "kind": "sparql"
+            }
+          }
+        ],
+        "default_value": [
+          {
+            "datatype": "http://qudt.org/vocab/unit/M",
+            "type": "literal",
+            "value": "2"
+          }
+        ],
+        "id": "http://example.com/FormTest/model#h",
+        "label": {
+          "": "H"
+        },
+        "order": 4,
+        "path": {
+          "iri": "http://example.com/FormTest/model#h",
+          "kind": "predicate"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "default_value": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string",
+            "type": "literal",
+            "value": "x"
+          },
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string",
+            "type": "literal",
+            "value": "y"
+          }
+        ],
+        "id": "http://example.com/FormTest/model#tags",
+        "label": {
+          "": "Tags"
+        },
+        "order": 5,
+        "path": {
+          "iri": "http://example.com/FormTest/model#tags",
+          "kind": "predicate"
+        },
+        "single_line": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ],
+    "shapes": [
+      "http://example.com/FormTest/model#CShape"
+    ],
+    "target_class": "http://example.com/FormTest/model#C",
+    "title": "C"
+  }
+]

@@ -1,0 +1,19 @@
+# Hand-written: two disjoint qualified shapes on ex:address (plan §Step 8).
+# Both qualified property shapes set sh:qualifiedValueShapesDisjoint true and
+# share the parent ex:PersonShape, so each sibling list covers the other: the
+# field gets slots Primary address (1..1), Billing (0..1), then Other (0..*).
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+  sh:property [ sh:path ex:address ; sh:name "Address" ; sh:order 0 ; sh:class ex:Address ; sh:minCount 1 ] ;
+  sh:property ex:PrimaryAddressSlot , ex:BillingAddressSlot .
+
+ex:PrimaryAddressSlot sh:path ex:address ; sh:qualifiedValueShape ex:PrimaryAddressShape ;
+  sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true .
+ex:BillingAddressSlot sh:path ex:address ; sh:qualifiedValueShape ex:BillingAddressShape ;
+  sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true .
+
+ex:PrimaryAddressShape sh:class ex:PrimaryAddress ; sh:name "Primary address" ; sh:order 0 .
+ex:BillingAddressShape sh:class ex:BillingAddress ; sh:name "Billing" ; sh:order 1 .

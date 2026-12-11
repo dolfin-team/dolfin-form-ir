@@ -1,0 +1,177 @@
+[
+  {
+    "capabilities": [
+      {
+        "construct": "sh:sparql",
+        "path": "<http://ex.org/P/model#d>",
+        "shape": "_:b0",
+        "treatment": "server_validated_only"
+      },
+      {
+        "construct": "sh:sparql",
+        "path": "<http://ex.org/P/model#ds>",
+        "shape": "_:b1",
+        "treatment": "server_validated_only"
+      },
+      {
+        "construct": "sh:sparql",
+        "path": "<http://ex.org/P/model#m>",
+        "shape": "_:b2",
+        "treatment": "server_validated_only"
+      },
+      {
+        "construct": "sh:sparql",
+        "path": "<http://ex.org/P/model#v>",
+        "shape": "_:b3",
+        "treatment": "server_validated_only"
+      }
+    ],
+    "fields": [
+      {
+        "constraints": [
+          {
+            "other": {
+              "json": "{\"message\":\"a Length quantity (dimension L1)\"}",
+              "kind": "sparql"
+            }
+          }
+        ],
+        "id": "http://ex.org/P/model#d",
+        "label": {
+          "": "D"
+        },
+        "min_count": 1,
+        "order": 0,
+        "origin_class": "http://ex.org/P/model#C",
+        "origin_shape": "http://ex.org/P/model#CShape",
+        "path": {
+          "iri": "http://ex.org/P/model#d",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://ex.org/P/model#d[0]"
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "other": {
+              "json": "{\"message\":\"a Length quantity (dimension L1)\"}",
+              "kind": "sparql"
+            }
+          }
+        ],
+        "id": "http://ex.org/P/model#ds",
+        "label": {
+          "": "Ds"
+        },
+        "list": true,
+        "order": 1,
+        "origin_class": "http://ex.org/P/model#C",
+        "origin_shape": "http://ex.org/P/model#CShape",
+        "path": {
+          "iri": "http://ex.org/P/model#ds",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://ex.org/P/model#ds[0]"
+        ],
+        "viewer": "http://datashapes.org/dash#ValueTableViewer",
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "other": {
+              "json": "{\"message\":\"a mass quantity (dimension M1)\"}",
+              "kind": "sparql"
+            }
+          }
+        ],
+        "id": "http://ex.org/P/model#m",
+        "label": {
+          "": "M"
+        },
+        "min_count": 1,
+        "order": 2,
+        "origin_class": "http://ex.org/P/model#C",
+        "origin_shape": "http://ex.org/P/model#CShape",
+        "path": {
+          "iri": "http://ex.org/P/model#m",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://ex.org/P/model#m[0]"
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "other": {
+              "json": "{\"message\":\"a volume quantity (dimension L3)\"}",
+              "kind": "sparql"
+            }
+          }
+        ],
+        "id": "http://ex.org/P/model#v",
+        "label": {
+          "": "V"
+        },
+        "min_count": 1,
+        "order": 3,
+        "origin_class": "http://ex.org/P/model#C",
+        "origin_shape": "http://ex.org/P/model#CShape",
+        "path": {
+          "iri": "http://ex.org/P/model#v",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://ex.org/P/model#v[0]"
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "id": "http://ex.org/P/model#f",
+        "label": {
+          "": "F"
+        },
+        "min_count": 1,
+        "order": 4,
+        "origin_class": "http://ex.org/P/model#C",
+        "origin_shape": "http://ex.org/P/model#CShape",
+        "path": {
+          "iri": "http://ex.org/P/model#f",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://ex.org/P/model#f[0]"
+        ],
+        "value_kind": {
+          "kind": "union",
+          "kinds": [
+            {
+              "datatype": "http://www.w3.org/2001/XMLSchema#double",
+              "kind": "literal"
+            },
+            {
+              "datatype": "http://www.w3.org/2001/XMLSchema#float",
+              "kind": "literal"
+            }
+          ]
+        },
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      }
+    ],
+    "label": {
+      "": "C"
+    },
+    "server_validated_only": true,
+    "shapes": [
+      "http://ex.org/P/model#CShape"
+    ],
+    "target_class": "http://ex.org/P/model#C",
+    "title": "C"
+  }
+]

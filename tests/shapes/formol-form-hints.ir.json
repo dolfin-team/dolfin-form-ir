@@ -1,0 +1,287 @@
+[
+  {
+    "target_class": "http://ex.org/P/model#Person",
+    "title": "Person record",
+    "shapes": [
+      "http://ex.org/P/model#PersonShape"
+    ],
+    "groups": [
+      {
+        "id": "http://ex.org/P/model#PersonShapeGroup_Identity",
+        "label": {
+          "": "Identity"
+        },
+        "order": 0
+      },
+      {
+        "id": "http://ex.org/P/model#PersonShapeGroup_Contact_20info",
+        "label": {
+          "": "Contact info"
+        },
+        "order": 1
+      }
+    ],
+    "fields": [
+      {
+        "id": "http://ex.org/P/model#bio",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#bio"
+        },
+        "label": {
+          "": "Bio"
+        },
+        "order": 0,
+        "group": "http://ex.org/P/model#PersonShapeGroup_Contact_20info",
+        "value_kind": {
+          "kind": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#TextAreaEditor",
+        "single_line": false
+      },
+      {
+        "id": "http://ex.org/P/model#email",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#email"
+        },
+        "label": {
+          "": "Email"
+        },
+        "order": 1,
+        "value_kind": {
+          "kind": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      },
+      {
+        "id": "http://ex.org/P/model#born",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#born"
+        },
+        "label": {
+          "": "Born"
+        },
+        "order": 2,
+        "value_kind": {
+          "kind": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#date"
+        },
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#date"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#DatePickerEditor"
+      },
+      {
+        "id": "http://ex.org/P/model#count",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#count"
+        },
+        "label": {
+          "": "Count"
+        },
+        "order": 3,
+        "value_kind": {
+          "kind": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor"
+      },
+      {
+        "id": "http://ex.org/P/model#grade",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#grade"
+        },
+        "label": {
+          "": "Grade"
+        },
+        "order": 4,
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {
+              "iri": "http://ex.org/P/model#Grade_A"
+            },
+            {
+              "iri": "http://ex.org/P/model#Grade_B"
+            }
+          ]
+        },
+        "constraints": [
+          {
+            "in": [
+              {
+                "type": "iri",
+                "value": "http://ex.org/P/model#Grade_A"
+              },
+              {
+                "type": "iri",
+                "value": "http://ex.org/P/model#Grade_B"
+              }
+            ]
+          },
+          {
+            "class": "http://ex.org/P/model#Grade"
+          }
+        ],
+        "widget": "https://dolfin.dev/ui#RadioButtonGroupEditor",
+        "viewer": "http://datashapes.org/dash#LabelViewer"
+      },
+      {
+        "id": "http://ex.org/P/model#employer",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#employer"
+        },
+        "label": {
+          "": "Employer"
+        },
+        "order": 5,
+        "value_kind": {
+          "kind": "reference",
+          "class": "http://ex.org/P/model#Org"
+        },
+        "constraints": [
+          {
+            "class": "http://ex.org/P/model#Org"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#InstancesSelectEditor",
+        "viewer": "http://datashapes.org/dash#LabelViewer"
+      },
+      {
+        "id": "http://ex.org/P/model#nick",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#nick"
+        },
+        "label": {
+          "": "Name",
+          "fr": "Nom"
+        },
+        "description": {
+          "en": "Given name",
+          "fr": "Prénom"
+        },
+        "order": 6,
+        "value_kind": {
+          "kind": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      },
+      {
+        "id": "http://ex.org/P/model#first_name",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#first_name"
+        },
+        "label": {
+          "": "First name"
+        },
+        "description": {
+          "": "Given name"
+        },
+        "order": 7,
+        "group": "http://ex.org/P/model#PersonShapeGroup_Identity",
+        "min_count": 1,
+        "value_kind": {
+          "kind": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      },
+      {
+        "id": "http://ex.org/P/model#last_name",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#last_name"
+        },
+        "label": {
+          "": "Last name"
+        },
+        "order": 8,
+        "group": "http://ex.org/P/model#PersonShapeGroup_Identity",
+        "min_count": 1,
+        "value_kind": {
+          "kind": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      }
+    ]
+  },
+  {
+    "target_class": "http://ex.org/P/model#Org",
+    "title": "Org",
+    "shapes": [
+      "http://ex.org/P/model#OrgShape"
+    ],
+    "fields": [
+      {
+        "id": "http://ex.org/P/model#name",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://ex.org/P/model#name"
+        },
+        "label": {
+          "": "Name"
+        },
+        "order": 0,
+        "min_count": 1,
+        "value_kind": {
+          "kind": "literal",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      }
+    ]
+  }
+]

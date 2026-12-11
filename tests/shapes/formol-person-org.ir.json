@@ -1,0 +1,62 @@
+[
+  {
+    "target_class": "http://example.com/FormTest/first#Person",
+    "title": "Register a person",
+    "shapes": ["http://example.com/FormTest/first#PersonShape"],
+    "fields": [
+      {
+        "id": "http://example.com/FormTest/first#last_name",
+        "path": {"kind": "predicate", "iri": "http://example.com/FormTest/first#last_name"},
+        "label": {"": "Surname"},
+        "description": {"": "Family name"},
+        "order": 0,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      },
+      {
+        "id": "http://example.com/FormTest/first#first_name",
+        "path": {"kind": "predicate", "iri": "http://example.com/FormTest/first#first_name"},
+        "label": {"": "First name"},
+        "order": 1,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      },
+      {
+        "id": "http://example.com/FormTest/first#email",
+        "path": {"kind": "predicate", "iri": "http://example.com/FormTest/first#email"},
+        "label": {"": "Email"},
+        "order": 2,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      }
+    ]
+  },
+  {
+    "target_class": "http://example.com/FormTest/first#Organization",
+    "title": "Organization",
+    "shapes": ["http://example.com/FormTest/first#OrganizationShape"],
+    "fields": [
+      {
+        "id": "http://example.com/FormTest/first#name",
+        "path": {"kind": "predicate", "iri": "http://example.com/FormTest/first#name"},
+        "label": {"": "Name"},
+        "order": 0,
+        "min_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "widget": "http://datashapes.org/dash#TextFieldEditor",
+        "single_line": true
+      }
+    ]
+  }
+]

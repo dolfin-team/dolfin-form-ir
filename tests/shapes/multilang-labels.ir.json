@@ -1,0 +1,32 @@
+[
+  {
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person",
+    "label": {"en": "Person", "fr": "Personne"},
+    "shapes": ["http://example.org/ns#PersonShape"],
+    "groups": [
+      {"id": "http://example.org/ns#NamesGroup", "label": {"en": "Names", "fr": "Noms"}, "order": 0}
+    ],
+    "fields": [
+      {
+        "id": "http://example.org/ns#name",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#name"},
+        "label": {"": "Name", "en": "Name", "fr": "Nom", "it": "Nome"},
+        "description": {"en": "Full name", "fr": "Nom complet"},
+        "order": 0,
+        "group": "http://example.org/ns#NamesGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#nickname",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#nickname"},
+        "label": {"en": "Nickname", "fr": "Surnom"},
+        "order": 1,
+        "group": "http://example.org/ns#NamesGroup",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      }
+    ]
+  }
+]

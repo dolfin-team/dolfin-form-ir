@@ -1,0 +1,31 @@
+# Hand-written: one property per literal datatype, with value facets.
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix ui: <https://dolfin.dev/ui#> .
+
+ex:LiteralsShape a sh:NodeShape ;
+  sh:targetClass ex:Literals ;
+  rdfs:label "Literals" ;
+  sh:property [ sh:path ex:name ; sh:name "Name" ; sh:order 0 ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:minLength 1 ; sh:maxLength 80 ; sh:pattern "^[A-Z]" ; sh:flags "i" ; dash:editor dash:TextFieldEditor ] ;
+  sh:property [ sh:path ex:motto ; sh:name "Motto" ; sh:order 1 ; sh:datatype rdf:langString ;
+                sh:languageIn ( "en" "fr" ) ; sh:uniqueLang true ; dash:editor dash:TextFieldEditor ] ;
+  sh:property [ sh:path ex:age ; sh:name "Age" ; sh:order 2 ; sh:datatype xsd:integer ; sh:maxCount 1 ;
+                sh:minInclusive 0 ; sh:maxExclusive 150 ; dash:editor ui:NumberFieldEditor ] ;
+  sh:property [ sh:path ex:height ; sh:name "Height" ; sh:order 3 ; sh:datatype xsd:decimal ; sh:maxCount 1 ;
+                sh:minExclusive 0.0 ; sh:maxInclusive 3.5 ; dash:editor ui:NumberFieldEditor ] ;
+  sh:property [ sh:path ex:score ; sh:name "Score" ; sh:order 4 ; sh:datatype xsd:double ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path ex:active ; sh:name "Active" ; sh:order 5 ; sh:datatype xsd:boolean ; sh:maxCount 1 ;
+                dash:editor dash:BooleanSelectEditor ] ;
+  sh:property [ sh:path ex:birthDate ; sh:name "Birth date" ; sh:order 6 ; sh:datatype xsd:date ;
+                sh:minInclusive "2000-01-01"^^xsd:date ; dash:editor dash:DatePickerEditor ] ;
+  sh:property [ sh:path ex:createdAt ; sh:name "Created at" ; sh:order 7 ; sh:datatype xsd:dateTime ; sh:maxCount 1 ;
+                dash:editor dash:DateTimePickerEditor ; dash:readOnly true ] ;
+  sh:property [ sh:path ex:opensAt ; sh:name "Opens at" ; sh:order 8 ; sh:datatype xsd:time ; dash:editor ui:TimePickerEditor ] ;
+  sh:property [ sh:path ex:timeout ; sh:name "Timeout" ; sh:order 9 ; sh:datatype xsd:duration ; dash:editor ui:DurationEditor ] ;
+  sh:property [ sh:path ex:homepage ; sh:name "Homepage" ; sh:order 10 ; sh:datatype xsd:anyURI ; sh:pattern "^https?://" ;
+                dash:editor dash:TextFieldEditor ] .

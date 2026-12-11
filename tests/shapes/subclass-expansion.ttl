@@ -1,0 +1,18 @@
+# Hand-written: pure RDFS subclass expansion. ex:Employee rdfs:subClassOf ex:Person and
+# EmployeeShape has NO node-level sh:node: Employee's form gains PersonShape's fields from
+# the rdfs:subClassOf edge alone (derive_for_class_in lineage), own fields first.
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Employee rdfs:subClassOf ex:Person .
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+  sh:property [ sh:path ex:name ; sh:name "Name" ; sh:order 0 ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:email ; sh:name "Email" ; sh:order 1 ; sh:datatype xsd:string ] .
+
+ex:EmployeeShape a sh:NodeShape ;
+  sh:targetClass ex:Employee ;
+  sh:property [ sh:path ex:salary ; sh:name "Salary" ; sh:order 0 ; sh:datatype xsd:decimal ; sh:maxCount 1 ] .

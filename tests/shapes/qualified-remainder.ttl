@@ -1,0 +1,22 @@
+# Hand-written: the "other" slot takes the remainder of the field counts.
+# ex:address: sh:maxCount 3, one Primary slot 1..1 -> Other 0..2.
+# ex:flag: sh:maxCount 2, two sh:hasValue slots 1..1 -> no room left, no Other.
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+  sh:property [ sh:path ex:address ; sh:name "Address" ; sh:order 0 ; sh:class ex:Address ; sh:maxCount 3 ] ;
+  sh:property [ sh:path ex:flag ; sh:name "Flag" ; sh:order 1 ; sh:in ( ex:Urgent ex:Reviewed ) ; sh:maxCount 2 ] ;
+  sh:property ex:PrimaryAddressSlot , ex:UrgentSlot , ex:ReviewedSlot .
+
+ex:PrimaryAddressSlot sh:path ex:address ; sh:qualifiedValueShape ex:PrimaryAddressShape ;
+  sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true .
+ex:UrgentSlot sh:path ex:flag ; sh:qualifiedValueShape ex:UrgentShape ;
+  sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true .
+ex:ReviewedSlot sh:path ex:flag ; sh:qualifiedValueShape ex:ReviewedShape ;
+  sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:qualifiedValueShapesDisjoint true .
+
+ex:PrimaryAddressShape sh:class ex:PrimaryAddress ; sh:name "Primary address" .
+ex:UrgentShape sh:hasValue ex:Urgent ; sh:name "Urgent" ; sh:order 0 .
+ex:ReviewedShape sh:hasValue ex:Reviewed ; sh:name "Reviewed" ; sh:order 1 .

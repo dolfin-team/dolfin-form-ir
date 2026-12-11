@@ -1,0 +1,34 @@
+# irukame SHACL output, UNMODIFIED below these comment lines.
+# Source: Agrafe test form_layout_resolves_annotations_and_auto_layout; First.dlf and package.dlf copied verbatim.
+# Input: rust/dolfin-form-ir/tests/shapes/formol-src/formol-person-org/
+# Produced 2026-11-28 with (from rust/):
+#   cargo run -q -p radeau -- build <abs>/dolfin-form-ir/tests/shapes/formol-src/formol-person-org --emit shacl --base-iri http://example.com/FormTest --no-comments -o <abs>/dolfin-form-ir/tests/shapes/formol-person-org.ttl
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+@prefix : <http://example.com/FormTest#> .
+@prefix first: <http://example.com/FormTest/first#> .
+@prefix math: <http://www.w3.org/2000/10/swap/math#> .
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dash: <http://datashapes.org/dash#> .
+
+first:PersonShape a sh:NodeShape
+  ; sh:targetClass first:Person
+  ; sh:property [ sh:path first:first_name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "First name" ; sh:order 101 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  ; sh:property [ sh:path first:last_name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "Surname" ; sh:description "Family name" ; sh:order 1 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  ; sh:property [ sh:path first:email ; sh:datatype xsd:string ; sh:name "Email" ; sh:order 301 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  ; rdfs:label "Register a person"
+  .
+
+first:OrganizationShape a sh:NodeShape
+  ; sh:targetClass first:Organization
+  ; sh:property [ sh:path first:name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:name "Name" ; sh:order 0 ; dash:editor dash:TextFieldEditor ; dash:singleLine true ]
+  .
+

@@ -1,0 +1,63 @@
+[
+  {
+    "target_class": "http://example.org/ns#Organization",
+    "title": "Organization",
+    "shapes": ["http://example.org/ns#OrganizationShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#name",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#name"},
+        "label": {"": "Name"},
+        "order": 0,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "^http://example.org/ns#worksFor",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#worksFor", "inverse": true},
+        "label": {"": "Employees"},
+        "order": 1,
+        "max_count": 50,
+        "value_kind": {"kind": "reference", "class": "http://example.org/ns#Person"},
+        "constraints": [{"class": "http://example.org/ns#Person"}]
+      },
+      {
+        "id": "(<http://example.org/ns#ceo>/<http://example.org/ns#name>)",
+        "path": {"kind": "sequence", "steps": [
+          {"kind": "predicate", "iri": "http://example.org/ns#ceo"},
+          {"kind": "predicate", "iri": "http://example.org/ns#name"}
+        ]},
+        "label": {"": "CEO name"},
+        "order": 2,
+        "editable": "read_only",
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      }
+    ]
+  },
+  {
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person",
+    "shapes": ["http://example.org/ns#PersonShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#name",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#name"},
+        "label": {"": "Name"},
+        "order": 0,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#worksFor",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#worksFor"},
+        "label": {"": "Works for"},
+        "order": 1,
+        "value_kind": {"kind": "reference", "class": "http://example.org/ns#Organization"},
+        "constraints": [{"class": "http://example.org/ns#Organization"}]
+      }
+    ]
+  }
+]

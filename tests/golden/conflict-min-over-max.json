@@ -1,0 +1,43 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.org/ns#code",
+        "label": {
+          "": "Code"
+        },
+        "max_count": 1,
+        "min_count": 2,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Ticket",
+        "origin_shape": "http://example.org/ns#TicketShape",
+        "path": {
+          "iri": "http://example.org/ns#code",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#code[0]",
+          "_:http://example.org/ns#code[1]"
+        ],
+        "unsatisfiable": true,
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      }
+    ],
+    "label": {
+      "": "Ticket"
+    },
+    "shapes": [
+      "http://example.org/ns#TicketShape"
+    ],
+    "target_class": "http://example.org/ns#Ticket",
+    "title": "Ticket"
+  }
+]

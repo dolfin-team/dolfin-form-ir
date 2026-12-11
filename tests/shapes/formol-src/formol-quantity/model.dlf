@@ -1,0 +1,7 @@
+concept Length
+concept C:
+  has d: Length
+  has ds: list of Length
+  has m: mass
+  has v: volume
+  has f: float

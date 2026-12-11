@@ -1,0 +1,199 @@
+[
+  {
+    "capabilities": [
+      {
+        "construct": "sh:pattern",
+        "path": "<http://example.org/ns#email>",
+        "shape": "http://example.org/ns#PersonContactShape",
+        "treatment": "validated_only"
+      }
+    ],
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          },
+          {
+            "pattern": "@"
+          }
+        ],
+        "id": "http://example.org/ns#email",
+        "label": {
+          "": "Email"
+        },
+        "max_count": 1,
+        "min_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonContactShape",
+        "path": {
+          "iri": "http://example.org/ns#email",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#email[0]",
+          "_:http://example.org/ns#email[1]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "https://dolfin.dev/ui#EmailFieldEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.org/ns#phone",
+        "label": {
+          "": "Phone"
+        },
+        "order": 1,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonContactShape",
+        "path": {
+          "iri": "http://example.org/ns#phone",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#phone[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.org/ns#name",
+        "label": {
+          "": "Name"
+        },
+        "max_count": 1,
+        "min_count": 1,
+        "order": 2,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonCoreShape",
+        "path": {
+          "iri": "http://example.org/ns#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#name[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      }
+    ],
+    "label": {
+      "": "Person"
+    },
+    "shapes": [
+      "http://example.org/ns#PersonContactShape",
+      "http://example.org/ns#PersonCoreShape"
+    ],
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person"
+  },
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+          }
+        ],
+        "id": "http://example.org/ns#salary",
+        "label": {
+          "": "Salary"
+        },
+        "max_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Employee",
+        "origin_shape": "http://example.org/ns#EmployeeShape",
+        "path": {
+          "iri": "http://example.org/ns#salary",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#salary[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.org/ns#email",
+        "label": {
+          "": "Email"
+        },
+        "min_count": 1,
+        "order": 1,
+        "origin_class": "http://example.org/ns#Employee",
+        "origin_shape": "http://example.org/ns#PersonCoreShape",
+        "path": {
+          "iri": "http://example.org/ns#email",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#email[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.org/ns#name",
+        "label": {
+          "": "Name"
+        },
+        "max_count": 1,
+        "min_count": 1,
+        "order": 2,
+        "origin_class": "http://example.org/ns#Employee",
+        "origin_shape": "http://example.org/ns#PersonCoreShape",
+        "path": {
+          "iri": "http://example.org/ns#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#name[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      }
+    ],
+    "label": {
+      "": "Employee"
+    },
+    "shapes": [
+      "http://example.org/ns#EmployeeShape",
+      "http://example.org/ns#PersonCoreShape"
+    ],
+    "target_class": "http://example.org/ns#Employee",
+    "title": "Employee"
+  }
+]

@@ -1,0 +1,31 @@
+concept Org:
+  has name: string
+
+fact acme a Org
+  name "Acme"
+
+concept Grade:
+  one of:
+    A
+    B
+
+concept C:
+  #@ form:
+  #@   default 5
+  has n: optional int
+  #@ form:
+  #@   default "Paris, France"
+  has city: optional string
+  #@ form:
+  #@   default B
+  has grade: optional Grade
+  #@ form:
+  #@   default acme
+  has org: optional Org
+  #@ form:
+  #@   default "2 m"
+  has h: optional length
+  #@ form:
+  #@   default y
+  #@   default x
+  has tags: optional string

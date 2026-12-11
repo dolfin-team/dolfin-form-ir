@@ -1,0 +1,61 @@
+[
+  {
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person",
+    "shapes": ["http://example.org/ns#PersonShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#name",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#name"},
+        "label": {"": "Name"},
+        "order": 0,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#email",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#email"},
+        "label": {"": "Email"},
+        "order": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      }
+    ]
+  },
+  {
+    "target_class": "http://example.org/ns#Employee",
+    "title": "Employee",
+    "shapes": ["http://example.org/ns#EmployeeShape", "http://example.org/ns#PersonShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#salary",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#salary"},
+        "label": {"": "Salary"},
+        "order": 0,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#decimal"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#decimal"}]
+      },
+      {
+        "id": "http://example.org/ns#name",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#name"},
+        "label": {"": "Name"},
+        "order": 1,
+        "min_count": 1,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      },
+      {
+        "id": "http://example.org/ns#email",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#email"},
+        "label": {"": "Email"},
+        "order": 2,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}]
+      }
+    ]
+  }
+]

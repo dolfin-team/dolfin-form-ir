@@ -1,0 +1,173 @@
+[
+  {
+    "capabilities": [
+      {
+        "construct": "sh:path",
+        "path": "(<http://example.org/ns#ceo>/<http://example.org/ns#name>)",
+        "shape": "http://example.org/ns#OrganizationShape",
+        "treatment": "read_only_field"
+      }
+    ],
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.org/ns#name",
+        "label": {
+          "": "Name"
+        },
+        "max_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Organization",
+        "origin_shape": "http://example.org/ns#OrganizationShape",
+        "path": {
+          "iri": "http://example.org/ns#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#name[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Person"
+          }
+        ],
+        "id": "^http://example.org/ns#worksFor",
+        "label": {
+          "": "Employees"
+        },
+        "max_count": 50,
+        "order": 1,
+        "origin_class": "http://example.org/ns#Organization",
+        "origin_shape": "http://example.org/ns#OrganizationShape",
+        "path": {
+          "inverse": true,
+          "iri": "http://example.org/ns#worksFor",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:^http://example.org/ns#worksFor[0]"
+        ],
+        "value_kind": {
+          "class": "http://example.org/ns#Person",
+          "kind": "reference"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "editable": "read_only",
+        "id": "(<http://example.org/ns#ceo>/<http://example.org/ns#name>)",
+        "label": {
+          "": "CEO name"
+        },
+        "order": 2,
+        "origin_class": "http://example.org/ns#Organization",
+        "origin_shape": "http://example.org/ns#OrganizationShape",
+        "path": {
+          "kind": "sequence",
+          "steps": [
+            {
+              "iri": "http://example.org/ns#ceo",
+              "kind": "predicate"
+            },
+            {
+              "iri": "http://example.org/ns#name",
+              "kind": "predicate"
+            }
+          ]
+        },
+        "shapes": [
+          "_:(<http://example.org/ns#ceo>/<http://example.org/ns#name>)[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      }
+    ],
+    "label": {
+      "": "Organization"
+    },
+    "shapes": [
+      "http://example.org/ns#OrganizationShape"
+    ],
+    "target_class": "http://example.org/ns#Organization",
+    "title": "Organization"
+  },
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.org/ns#name",
+        "label": {
+          "": "Name"
+        },
+        "max_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonShape",
+        "path": {
+          "iri": "http://example.org/ns#name",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#name[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Organization"
+          }
+        ],
+        "id": "http://example.org/ns#worksFor",
+        "label": {
+          "": "Works for"
+        },
+        "order": 1,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonShape",
+        "path": {
+          "iri": "http://example.org/ns#worksFor",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#worksFor[0]"
+        ],
+        "value_kind": {
+          "class": "http://example.org/ns#Organization",
+          "kind": "reference"
+        }
+      }
+    ],
+    "label": {
+      "": "Person"
+    },
+    "shapes": [
+      "http://example.org/ns#PersonShape"
+    ],
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person",
+    "shapes": [
+      "http://example.org/ns#PersonShape"
+    ],
+    "fields": [
+      {
+        "id": "http://example.org/ns#address",
+        "path": {
+          "kind": "predicate",
+          "iri": "http://example.org/ns#address"
+        },
+        "label": {
+          "": "Address"
+        },
+        "order": 0,
+        "value_kind": {
+          "kind": "reference",
+          "class": "http://example.org/ns#Address"
+        },
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Address"
+          }
+        ],
+        "min_count": 1
+      }
+    ]
+  }
+]

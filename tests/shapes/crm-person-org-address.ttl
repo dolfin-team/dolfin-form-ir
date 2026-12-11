@@ -1,0 +1,60 @@
+# Hand-written: CRM-like Person / Organization / Address combining references, nested subforms,
+# enums, groups, a default value and a computed field. ex:computed is an example-namespace flag
+# (not SHACL), read by the golden convention as editable "computed" (README 6b).
+@prefix ex: <http://example.org/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix ui: <https://dolfin.dev/ui#> .
+
+ex:IdentityGroup a sh:PropertyGroup ; rdfs:label "Identity"@en, "Identité"@fr ; sh:order 0 .
+ex:ContactGroup a sh:PropertyGroup ; rdfs:label "Contact"@en ; sh:order 1 .
+
+ex:Role_Admin rdfs:label "Administrator"@en .
+ex:Role_Member rdfs:label "Member"@en .
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+  rdfs:label "Person" ;
+  sh:property [ sh:path ex:givenName ; sh:name "Given name"@en ; sh:group ex:IdentityGroup ; sh:order 0 ;
+                sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:familyName ; sh:name "Family name"@en ; sh:group ex:IdentityGroup ; sh:order 1 ;
+                sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:fullName ; sh:name "Full name"@en ; sh:group ex:IdentityGroup ; sh:order 2 ;
+                sh:datatype xsd:string ; sh:maxCount 1 ; ex:computed true ] ;
+  sh:property [ sh:path ex:birthDate ; sh:name "Birth date"@en ; sh:group ex:IdentityGroup ; sh:order 3 ;
+                sh:datatype xsd:date ; sh:maxCount 1 ; dash:editor dash:DatePickerEditor ] ;
+  sh:property [ sh:path ex:email ; sh:name "Email"@en ; sh:group ex:ContactGroup ; sh:order 4 ;
+                sh:datatype xsd:string ; sh:pattern "^[^@]+@[^@]+$" ; dash:editor ui:EmailFieldEditor ] ;
+  sh:property [ sh:path ex:homeAddress ; sh:name "Home address"@en ; sh:group ex:ContactGroup ; sh:order 5 ;
+                sh:class ex:Address ; sh:maxCount 1 ;
+                sh:node [ a sh:NodeShape ;
+                          sh:property [ sh:path ex:street ; sh:name "Street"@en ; sh:order 0 ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+                          sh:property [ sh:path ex:city ; sh:name "City"@en ; sh:order 1 ; sh:datatype xsd:string ; sh:minCount 1 ] ] ] ;
+  sh:property [ sh:path ex:worksFor ; sh:name "Works for"@en ; sh:order 6 ; sh:class ex:Organization ; sh:maxCount 1 ;
+                dash:editor dash:InstancesSelectEditor ] ;
+  sh:property [ sh:path ex:role ; sh:name "Role"@en ; sh:order 7 ; sh:in ( ex:Role_Admin ex:Role_Member ) ; sh:maxCount 1 ;
+                dash:editor dash:EnumSelectEditor ] ;
+  sh:property [ sh:path ex:status ; sh:name "Status"@en ; sh:order 8 ; sh:in ( ex:Status_Active ex:Status_Inactive ) ;
+                sh:maxCount 1 ; sh:defaultValue ex:Status_Active ; dash:editor dash:EnumSelectEditor ] ;
+  sh:property [ sh:path ex:active ; sh:name "Active"@en ; sh:order 9 ; sh:datatype xsd:boolean ; sh:maxCount 1 ;
+                dash:editor dash:BooleanSelectEditor ] .
+
+ex:OrganizationShape a sh:NodeShape ;
+  sh:targetClass ex:Organization ;
+  sh:property [ sh:path ex:name ; sh:name "Name"@en ; sh:order 0 ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:legalForm ; sh:name "Legal form"@en ; sh:order 1 ; sh:in ( ex:LegalForm_SA ex:LegalForm_SARL ) ;
+                sh:maxCount 1 ; dash:editor dash:EnumSelectEditor ] ;
+  sh:property [ sh:path ex:hasAddress ; sh:name "Address"@en ; sh:order 2 ; sh:node ex:AddressShape ; sh:maxCount 1 ] .
+
+ex:AddressShape a sh:NodeShape ;
+  sh:targetClass ex:Address ;
+  rdfs:label "Address" ;
+  sh:property [ sh:path ex:street ; sh:name "Street"@en ; sh:order 0 ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path ex:postalCode ; sh:name "Postal code"@en ; sh:order 1 ; sh:datatype xsd:string ;
+                sh:pattern "^[0-9]{5}$" ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:city ; sh:name "City"@en ; sh:order 2 ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:country ; sh:name "Country"@en ; sh:order 3 ; sh:in ( ex:Country_FR ex:Country_DE ex:Country_IT ) ;
+                sh:maxCount 1 ; dash:editor dash:EnumSelectEditor ] .

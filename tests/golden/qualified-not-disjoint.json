@@ -1,0 +1,51 @@
+[
+  {
+    "capabilities": [
+      {
+        "construct": "sh:qualifiedValueShape",
+        "path": "<http://example.org/ns#address>",
+        "reason": "not_disjoint",
+        "shape": "http://example.org/ns#PersonShape",
+        "treatment": "validated_only"
+      }
+    ],
+    "fields": [
+      {
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Address"
+          }
+        ],
+        "id": "http://example.org/ns#address",
+        "label": {
+          "": "Address"
+        },
+        "min_count": 1,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonShape",
+        "path": {
+          "iri": "http://example.org/ns#address",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#address[0]",
+          "http://example.org/ns#BillingAddressSlot",
+          "http://example.org/ns#PrimaryAddressSlot"
+        ],
+        "value_kind": {
+          "class": "http://example.org/ns#Address",
+          "kind": "reference"
+        }
+      }
+    ],
+    "label": {
+      "": "Person"
+    },
+    "shapes": [
+      "http://example.org/ns#PersonShape"
+    ],
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person"
+  }
+]

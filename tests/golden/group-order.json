@@ -1,0 +1,226 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "group": "http://example.org/ns#ContactGroup",
+        "id": "http://example.org/ns#email",
+        "label": {
+          "": "Email"
+        },
+        "order": 0,
+        "origin_class": "http://example.org/ns#Profile",
+        "origin_shape": "http://example.org/ns#ProfileShape",
+        "path": {
+          "iri": "http://example.org/ns#email",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#email[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "group": "http://example.org/ns#IdentityGroup",
+        "id": "http://example.org/ns#givenName",
+        "label": {
+          "": "Given name"
+        },
+        "order": 1,
+        "origin_class": "http://example.org/ns#Profile",
+        "origin_shape": "http://example.org/ns#ProfileShape",
+        "path": {
+          "iri": "http://example.org/ns#givenName",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#givenName[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "group": "http://example.org/ns#WorkGroup",
+        "id": "http://example.org/ns#employer",
+        "label": {
+          "": "Employer"
+        },
+        "order": 2,
+        "origin_class": "http://example.org/ns#Profile",
+        "origin_shape": "http://example.org/ns#ProfileShape",
+        "path": {
+          "iri": "http://example.org/ns#employer",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#employer[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "group": "http://example.org/ns#ContactGroup",
+        "id": "http://example.org/ns#phone",
+        "label": {
+          "": "Phone"
+        },
+        "order": 3,
+        "origin_class": "http://example.org/ns#Profile",
+        "origin_shape": "http://example.org/ns#ProfileShape",
+        "path": {
+          "iri": "http://example.org/ns#phone",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#phone[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "group": "http://example.org/ns#MiscGroup",
+        "id": "http://example.org/ns#tag",
+        "label": {
+          "": "Tag"
+        },
+        "order": 4,
+        "origin_class": "http://example.org/ns#Profile",
+        "origin_shape": "http://example.org/ns#ProfileShape",
+        "path": {
+          "iri": "http://example.org/ns#tag",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#tag[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "id": "http://example.org/ns#note",
+        "label": {
+          "": "Note"
+        },
+        "order": 5,
+        "origin_class": "http://example.org/ns#Profile",
+        "origin_shape": "http://example.org/ns#ProfileShape",
+        "path": {
+          "iri": "http://example.org/ns#note",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#note[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        },
+        "widget": "http://datashapes.org/dash#TextAreaEditor"
+      },
+      {
+        "constraints": [
+          {
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          }
+        ],
+        "group": "http://example.org/ns#IdentityGroup",
+        "id": "http://example.org/ns#nickname",
+        "label": {
+          "": "Nickname"
+        },
+        "order": 6,
+        "origin_class": "http://example.org/ns#Profile",
+        "origin_shape": "http://example.org/ns#ProfileShape",
+        "path": {
+          "iri": "http://example.org/ns#nickname",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#nickname[0]"
+        ],
+        "value_kind": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "kind": "literal"
+        }
+      }
+    ],
+    "groups": [
+      {
+        "id": "http://example.org/ns#ContactGroup",
+        "label": {
+          "": "Contact"
+        },
+        "order": 0
+      },
+      {
+        "id": "http://example.org/ns#WorkGroup",
+        "label": {
+          "": "Work"
+        },
+        "order": 1
+      },
+      {
+        "id": "http://example.org/ns#IdentityGroup",
+        "label": {
+          "": "Identity"
+        },
+        "order": 2
+      },
+      {
+        "id": "http://example.org/ns#MiscGroup",
+        "label": {
+          "": "Misc"
+        },
+        "order": 3
+      }
+    ],
+    "label": {
+      "": "Profile"
+    },
+    "shapes": [
+      "http://example.org/ns#ProfileShape"
+    ],
+    "target_class": "http://example.org/ns#Profile",
+    "title": "Profile"
+  }
+]

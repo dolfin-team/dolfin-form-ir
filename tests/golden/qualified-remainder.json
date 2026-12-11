@@ -1,0 +1,147 @@
+[
+  {
+    "fields": [
+      {
+        "constraints": [
+          {
+            "class": "http://example.org/ns#Address"
+          }
+        ],
+        "id": "http://example.org/ns#address",
+        "label": {
+          "": "Address"
+        },
+        "max_count": 3,
+        "order": 0,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonShape",
+        "path": {
+          "iri": "http://example.org/ns#address",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#address[0]",
+          "http://example.org/ns#PrimaryAddressSlot"
+        ],
+        "slots": [
+          {
+            "constraints": [
+              {
+                "class": "http://example.org/ns#PrimaryAddress"
+              }
+            ],
+            "label": {
+              "": "Primary address"
+            },
+            "max_count": 1,
+            "min_count": 1,
+            "shape": "http://example.org/ns#PrimaryAddressShape"
+          },
+          {
+            "label": {
+              "en": "Other",
+              "fr": "Autre"
+            },
+            "max_count": 2
+          }
+        ],
+        "value_kind": {
+          "class": "http://example.org/ns#Address",
+          "kind": "reference"
+        }
+      },
+      {
+        "constraints": [
+          {
+            "in": [
+              {
+                "type": "iri",
+                "value": "http://example.org/ns#Urgent"
+              },
+              {
+                "type": "iri",
+                "value": "http://example.org/ns#Reviewed"
+              }
+            ]
+          }
+        ],
+        "id": "http://example.org/ns#flag",
+        "label": {
+          "": "Flag"
+        },
+        "max_count": 2,
+        "order": 1,
+        "origin_class": "http://example.org/ns#Person",
+        "origin_shape": "http://example.org/ns#PersonShape",
+        "path": {
+          "iri": "http://example.org/ns#flag",
+          "kind": "predicate"
+        },
+        "shapes": [
+          "_:http://example.org/ns#flag[0]",
+          "http://example.org/ns#ReviewedSlot",
+          "http://example.org/ns#UrgentSlot"
+        ],
+        "slots": [
+          {
+            "constraints": [
+              {
+                "has_value": {
+                  "type": "iri",
+                  "value": "http://example.org/ns#Urgent"
+                }
+              }
+            ],
+            "label": {
+              "": "Urgent"
+            },
+            "max_count": 1,
+            "min_count": 1,
+            "shape": "http://example.org/ns#UrgentShape",
+            "siblings": [
+              "http://example.org/ns#ReviewedShape"
+            ]
+          },
+          {
+            "constraints": [
+              {
+                "has_value": {
+                  "type": "iri",
+                  "value": "http://example.org/ns#Reviewed"
+                }
+              }
+            ],
+            "label": {
+              "": "Reviewed"
+            },
+            "max_count": 1,
+            "min_count": 1,
+            "shape": "http://example.org/ns#ReviewedShape",
+            "siblings": [
+              "http://example.org/ns#UrgentShape"
+            ]
+          }
+        ],
+        "value_kind": {
+          "kind": "enum",
+          "members": [
+            {
+              "iri": "http://example.org/ns#Urgent"
+            },
+            {
+              "iri": "http://example.org/ns#Reviewed"
+            }
+          ]
+        }
+      }
+    ],
+    "label": {
+      "": "Person"
+    },
+    "shapes": [
+      "http://example.org/ns#PersonShape"
+    ],
+    "target_class": "http://example.org/ns#Person",
+    "title": "Person"
+  }
+]

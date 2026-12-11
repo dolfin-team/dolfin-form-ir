@@ -1,0 +1,20 @@
+[
+  {
+    "target_class": "http://example.org/ns#Ticket",
+    "title": "Ticket",
+    "shapes": ["http://example.org/ns#TicketShape"],
+    "fields": [
+      {
+        "id": "http://example.org/ns#code",
+        "path": {"kind": "predicate", "iri": "http://example.org/ns#code"},
+        "label": {"": "Code"},
+        "order": 0,
+        "min_count": 2,
+        "max_count": 1,
+        "value_kind": {"kind": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string"},
+        "constraints": [{"datatype": "http://www.w3.org/2001/XMLSchema#string"}],
+        "unsatisfiable": true
+      }
+    ]
+  }
+]
