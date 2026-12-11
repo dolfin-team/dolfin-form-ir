@@ -1,6 +1,6 @@
 [package]
 name = "dolfin-form-ir"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Form IR for Dolfin: form specs derived from SHACL shapes, read by form runtimes"
 license = "MIT"
